@@ -12,7 +12,7 @@ Especial interativo de fim de ano em formato de *Stories* (inspirado no estilo S
 
 ## O que o leitor encontra e consegue fazer
 
-- **Pesquisa rápida e 100% anônima (5 toques, com opção `Pular`):** coleta hábitos de leitura e canais de descoberta (incluindo WhatsApp, Lista de transmissão, Stories, busca orgânica e buscas por IA), redes usadas no dia a dia, formatos favoritos (como PodJá e Giro Jamildo) e sugestões para 2027, enviando as respostas de forma estruturada para uma planilha do Google Sheets via Google Apps Script (`apps_script_pesquisa_wrapped.gs`).
+- **Pesquisa rápida e 100% anônima (5 toques, com opção `Pular`):** coleta hábitos de leitura e canais de descoberta (incluindo WhatsApp, Lista de transmissão, Stories, busca orgânica e buscas por IA), redes usadas no dia a dia, formatos favoritos (como PodJá e Giro Jamildo) e sugestões para 2027, enviando as respostas de forma estruturada e anônima para uma planilha do Google Sheets via Google Apps Script.
 - **Números reais de 2026 e recorte eleitoral de outubro:** destaques das redes sociais do portal (+16,4 milhões de visualizações somando Instagram e YouTube, 4.179 matérias publicadas e 37.490 horas assistidas no YouTube), com recorte especial do pico eleitoral de outubro (2,8 milhões de visualizações em 31 dias).
 - **Top 5 matérias mais lidas com bingo interativo (`Li essa`):** o leitor pode abrir as matérias no portal e marcar quais assuntos acompanhou no ano (o placar entra automaticamente no card final).
 - **Top 5 vídeos do YouTube e vitrine de 46 especiais interativos:** destaca os conteúdos alinhados ao formato favorito do leitor, sempre apontando diretamente para as matérias publicadas no `jamildo.com`.
