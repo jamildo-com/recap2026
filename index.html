@@ -1,0 +1,3085 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retrospectiva 2026 | Jamildo.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #041d42;
+      --navy-deep: #02122b;
+      --blue: #024796;
+      --blue-bright: #2563eb;
+      --sky: #38bdf8;
+      --ice: #e0f2fe;
+      --orange: #f83d03;
+      --orange-glow: #ff6b35;
+      --white: #ffffff;
+      --muted: rgba(255, 255, 255, 0.84);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(248, 61, 3, 0.24), transparent 36%),
+        radial-gradient(circle at 84% 88%, rgba(2, 71, 150, 0.48), transparent 44%),
+        linear-gradient(160deg, #031530 0%, #062148 55%, #020e21 100%);
+      color: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 12px 22px;
+      gap: 10px;
+    }
+
+    .wrapped-frame {
+      position: relative;
+      width: 100%;
+      max-width: 448px;
+      height: 764px;
+      max-height: 93vh;
+      min-height: 636px;
+      border-radius: 26px;
+      overflow: hidden;
+      background: var(--navy);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      box-shadow:
+        0 28px 72px rgba(0, 0, 0, 0.58),
+        0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    /* ==================== FUNDOS E ESTAMPAS ==================== */
+    .wrapped-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      transition: background 0.5s ease;
+      background:
+        radial-gradient(circle at 88% 14%, rgba(248, 61, 3, 0.44), transparent 48%),
+        radial-gradient(circle at 12% 86%, rgba(56, 189, 248, 0.22), transparent 46%),
+        linear-gradient(155deg, #031636 0%, #024796 100%);
+    }
+
+    .wrapped-frame[data-theme="survey"] .wrapped-bg {
+      background:
+        radial-gradient(circle at 86% 12%, rgba(248, 61, 3, 0.36), transparent 46%),
+        radial-gradient(circle at 10% 90%, rgba(56, 189, 248, 0.28), transparent 48%),
+        linear-gradient(160deg, #021430 0%, #052c66 60%, #03193b 100%);
+    }
+
+    .wrapped-frame[data-theme="orange"] .wrapped-bg {
+      background:
+        radial-gradient(circle at 14% 10%, rgba(255, 138, 101, 0.45), transparent 44%),
+        linear-gradient(155deg, #f83d03 0%, #c92d00 54%, #041d42 100%);
+    }
+
+    .wrapped-frame[data-theme="election"] .wrapped-bg {
+      background:
+        radial-gradient(circle at 80% 18%, rgba(248, 61, 3, 0.4), transparent 45%),
+        linear-gradient(165deg, #02122b 0%, #042559 56%, #02132e 100%);
+    }
+
+    .wrapped-frame[data-theme="news"] .wrapped-bg {
+      background:
+        radial-gradient(circle at 90% 12%, rgba(248, 61, 3, 0.32), transparent 44%),
+        linear-gradient(165deg, #041b3d 0%, #062b63 58%, #021129 100%);
+    }
+
+    .wrapped-frame[data-theme="youtube"] .wrapped-bg {
+      background:
+        radial-gradient(circle at 92% 10%, rgba(248, 61, 3, 0.44), transparent 44%),
+        linear-gradient(160deg, #08142b 0%, #0e2652 55%, #030e21 100%);
+    }
+
+    .wrapped-frame[data-theme="sky"] .wrapped-bg {
+      background:
+        radial-gradient(circle at 14% 12%, rgba(56, 189, 248, 0.3), transparent 46%),
+        radial-gradient(circle at 90% 88%, rgba(248, 61, 3, 0.32), transparent 46%),
+        linear-gradient(160deg, #031c44 0%, #024796 58%, #041634 100%);
+    }
+
+    .pattern-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .pat {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    .wrapped-frame[data-pattern="poster"] .pat-poster,
+    .wrapped-frame[data-pattern="grid"] .pat-grid,
+    .wrapped-frame[data-pattern="stripes"] .pat-stripes,
+    .wrapped-frame[data-pattern="radar"] .pat-radar,
+    .wrapped-frame[data-pattern="halftone"] .pat-halftone,
+    .wrapped-frame[data-pattern="dots"] .pat-dots,
+    .wrapped-frame[data-pattern="blueprint"] .pat-blueprint,
+    .wrapped-frame[data-pattern="burst"] .pat-burst {
+      opacity: 1;
+    }
+
+    .pat-poster {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1.3px, transparent 1.3px);
+      background-size: 18px 18px;
+    }
+
+    .poster-2026-bg {
+      position: absolute;
+      right: -24px;
+      top: 56px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 8.6rem;
+      font-weight: 700;
+      line-height: 0.84;
+      letter-spacing: -0.05em;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.11);
+      transform: rotate(-10deg);
+    }
+
+    .pat-grid {
+      background-image:
+        radial-gradient(rgba(125, 211, 252, 0.12) 1.2px, transparent 1.2px);
+      background-size: 18px 18px;
+    }
+
+    .pat-stripes {
+      background-image:
+        repeating-linear-gradient(-32deg, rgba(255, 255, 255, 0.06) 0 18px, transparent 18px 46px),
+        radial-gradient(rgba(4, 29, 66, 0.2) 1.3px, transparent 1.3px);
+      background-size: auto, 16px 16px;
+    }
+
+    .pat-radar {
+      background-image:
+        linear-gradient(rgba(125, 211, 252, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(125, 211, 252, 0.07) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    .radar-rings-svg {
+      position: absolute;
+      right: -85px;
+      top: 40px;
+      width: 320px;
+      height: 320px;
+      opacity: 0.25;
+    }
+
+    .pat-halftone {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1.1px, transparent 1.1px);
+      background-size: 16px 16px;
+    }
+
+    .pat-dots {
+      background-image: radial-gradient(rgba(248, 61, 3, 0.11) 1.3px, transparent 1.3px);
+      background-size: 20px 20px;
+    }
+
+    .pat-blueprint {
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    .pat-burst {
+      background-image:
+        repeating-conic-gradient(from 0deg at 50% 34%, rgba(255, 255, 255, 0.065) 0deg 12deg, transparent 12deg 24deg),
+        radial-gradient(rgba(4, 29, 66, 0.18) 1.2px, transparent 1.2px);
+      background-size: 100% 100%, 16px 16px;
+    }
+
+    /* Selo circular giratorio com logo J */
+    .j-seal-wrap {
+      position: absolute;
+      top: 70px;
+      right: 16px;
+      width: 92px;
+      height: 92px;
+      z-index: 12;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .j-seal-wrap:hover { transform: scale(1.1) rotate(8deg); }
+    .j-seal-ring { width: 100%; height: 100%; animation: spinSlow 24s linear infinite; display: block; }
+    .j-seal-wrap:hover .j-seal-ring { animation-duration: 7s; }
+
+    .j-seal-logo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 44px;
+      height: 44px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      object-fit: cover;
+    }
+
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    /* ==================== TOPO STORIES ==================== */
+    .story-top {
+      position: relative;
+      z-index: 15;
+      padding: 13px 14px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .progress-bars {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 5px;
+    }
+
+    .p-track {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .p-fill {
+      height: 100%;
+      width: 0%;
+      background: #ffffff;
+      border-radius: 999px;
+      transition: width 0.25s linear;
+    }
+
+    .p-track.done .p-fill { width: 100%; }
+    .p-track.active .p-fill { background: var(--orange-glow); width: 100%; }
+
+    .story-bar-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-mini { display: flex; align-items: center; gap: 8px; }
+    .brand-mini img { height: 19px; width: auto; display: block; }
+
+    .year-chip {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(4, 29, 66, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    .ctrl-pill {
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(4, 29, 66, 0.52);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.14s ease;
+    }
+
+    .ctrl-pill:hover { background: rgba(255, 255, 255, 0.22); transform: scale(1.04); }
+
+    /* ==================== AREA DOS SLIDES ==================== */
+    .slides-viewport {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 8px 18px 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slides-viewport::-webkit-scrollbar { width: 4px; }
+    .slides-viewport::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.26); border-radius: 999px; }
+
+    .slide {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      animation: slideEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .slide.active { display: flex; }
+    .slide.v-center { justify-content: center; }
+
+    @keyframes slideEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: rgba(4, 29, 66, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .personal-callout {
+      display: none;
+      background: rgba(4, 29, 66, 0.62);
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      color: #f0f9ff;
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 0.77rem;
+      line-height: 1.38;
+      margin-bottom: 11px;
+    }
+
+    .personal-callout.show { display: block; }
+    .personal-callout strong { color: #7dd3fc; }
+
+    .slide-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.66rem;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-bottom: 7px;
+      text-shadow: 0 2px 14px rgba(2, 16, 36, 0.3);
+    }
+
+    .slide-sub {
+      font-size: 0.83rem;
+      line-height: 1.42;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 11px;
+    }
+
+    /* ==================== SLIDE 1: CAPA ==================== */
+    .cover-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 6px 2px;
+    }
+
+    .cover-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.52rem;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      text-shadow: 0 6px 22px rgba(2, 16, 36, 0.45);
+    }
+
+    .cover-highlight {
+      display: inline-block;
+      background: var(--orange);
+      color: #ffffff;
+      padding: 2px 12px 5px;
+      border-radius: 12px;
+      transform: rotate(-1.4deg);
+      box-shadow: 0 8px 20px rgba(248, 61, 3, 0.45);
+      margin-top: 4px;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cover-highlight:hover { transform: rotate(0deg) scale(1.04); }
+
+    .cover-mosaic {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+      margin: 2px 0;
+    }
+
+    .mosaic-thumb {
+      position: relative;
+      height: 74px;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .mosaic-thumb:nth-child(1) { transform: rotate(-2deg); }
+    .mosaic-thumb:nth-child(2) { transform: rotate(1.4deg); }
+    .mosaic-thumb:nth-child(3) { transform: rotate(-1.2deg); }
+
+    .mosaic-thumb:hover {
+      transform: rotate(0deg) translateY(-5px) scale(1.06);
+      border-color: var(--orange);
+      box-shadow: 0 14px 26px rgba(248, 61, 3, 0.38);
+      z-index: 3;
+    }
+
+    .mosaic-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+    .mosaic-thumb:hover img { transform: scale(1.09); }
+
+    .mosaic-cap {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 4px 6px;
+      background: linear-gradient(transparent, rgba(2, 16, 36, 0.92));
+      font-size: 9.5px; font-weight: 700; color: #ffffff;
+    }
+
+    .cta-start {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: none;
+      background: #ffffff;
+      color: var(--navy);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.16s ease;
+    }
+
+    .cta-start:hover { transform: translateY(-3px) scale(1.02); background: #fff4f0; }
+
+    .skip-link-cover {
+      width: 100%;
+      text-align: center;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .skip-link-cover:hover { color: #ffffff; }
+
+    /* ==================== SLIDE 2: PESQUISA ANONIMA QUE PERSONALIZA O WRAPPED ==================== */
+    .survey-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .btn-skip-survey {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(4, 29, 66, 0.52);
+      color: rgba(255, 255, 255, 0.88);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-skip-survey:hover { background: rgba(255, 255, 255, 0.2); color: #ffffff; }
+
+    .anon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(125, 211, 252, 0.34);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      align-self: flex-start;
+    }
+
+    .survey-card {
+      background: rgba(2, 18, 43, 0.84);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      border-radius: 18px;
+      padding: 15px 14px;
+      box-shadow: 6px 6px 0 rgba(2, 12, 28, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .s-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #7dd3fc;
+      letter-spacing: 0.5px;
+    }
+
+    .s-dots { display: flex; gap: 4px; }
+    .s-dot { width: 20px; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); transition: background 0.2s ease; }
+    .s-dot.done { background: var(--orange); }
+
+    .s-question {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: #ffffff;
+    }
+
+    .s-helper {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: -5px;
+    }
+
+    .s-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .s-chip {
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 8px 11px;
+      border-radius: 11px;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.25;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .s-chip:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .s-chip.selected {
+      background: var(--orange);
+      border-color: #ffb199;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(248, 61, 3, 0.38);
+    }
+
+    .s-single-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .s-single-btn {
+      width: 100%;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .s-single-btn:hover, .s-single-btn.selected {
+      background: rgba(248, 61, 3, 0.28);
+      border-color: #ff8a65;
+      transform: translateX(4px);
+    }
+
+    /* Nota 1 a 5 (bolinhas numeradas, ZERO estrelas!) */
+    .rating-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .rate-btn {
+      height: 40px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .rate-btn:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-2px); }
+    .rate-btn.selected {
+      background: var(--orange);
+      border-color: #ffffff;
+      transform: scale(1.06);
+    }
+
+    .s-text-input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .s-text-input::placeholder { color: rgba(255, 255, 255, 0.56); }
+    .s-text-input:focus { border-color: var(--orange); background: rgba(255, 255, 255, 0.12); }
+
+    .s-footer-btns {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .s-back-btn {
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .s-next-btn {
+      flex: 1;
+      border: none;
+      background: #ffffff;
+      color: var(--navy);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .s-next-btn:hover { background: #fff4f0; transform: translateY(-1px); }
+    .s-next-btn.finish-btn { background: var(--orange); color: #ffffff; }
+    .s-next-btn.finish-btn:hover { background: #e13602; }
+
+    /* ==================== SLIDE 3: NUMEROS ==================== */
+    .slide2-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.88rem;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 11px;
+    }
+
+    .slide2-title span {
+      background: var(--navy-deep);
+      color: #ffffff;
+      padding: 1px 10px 3px;
+      border-radius: 10px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .ticker-ribbon {
+      margin: 0 -18px 13px;
+      background: var(--navy-deep);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.25);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      transform: rotate(-1.2deg);
+    }
+
+    .ticker-track {
+      display: inline-block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #ffb199;
+      animation: marquee 18s linear infinite;
+    }
+
+    .ticker-ribbon:hover .ticker-track { animation-play-state: paused; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .hero-big-box {
+      position: relative;
+      background: var(--navy-deep);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 20px;
+      padding: 20px 16px;
+      margin-bottom: 11px;
+      text-align: center;
+      box-shadow: 6px 6px 0 rgba(2, 16, 36, 0.55);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .hero-big-box:hover { transform: translateY(-4px) scale(1.02); }
+
+    .sticker-pill {
+      position: absolute;
+      top: -12px;
+      right: 16px;
+      background: #ffffff;
+      color: var(--navy);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      transform: rotate(3deg);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .giant-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3.3rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.035em;
+    }
+
+    .giant-label { font-size: 0.83rem; color: rgba(255, 255, 255, 0.9); margin-top: 6px; }
+
+    .stat-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+    .stat-tile {
+      background: rgba(4, 29, 66, 0.68);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      border-radius: 16px;
+      padding: 13px 12px;
+      box-shadow: 4px 4px 0 rgba(2, 16, 36, 0.44);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.18s ease;
+    }
+
+    .stat-tile.tilt-l { transform: rotate(-1.2deg); }
+    .stat-tile.tilt-r { transform: rotate(1.2deg); }
+    .stat-tile:hover { transform: rotate(0deg) translateY(-4px) scale(1.03); border-color: #ffffff; }
+
+    .stat-tile.wide { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .tile-val { font-family: 'Space Grotesk', sans-serif; font-size: 1.48rem; font-weight: 700; line-height: 1.1; }
+    .tile-lbl { font-size: 0.74rem; color: rgba(255, 255, 255, 0.86); margin-top: 4px; line-height: 1.3; }
+    .mini-sticker { display: inline-block; margin-top: 6px; background: var(--orange); color: #ffffff; font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .tile-badge { background: #ffffff; color: var(--navy); font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; padding: 6px 11px; border-radius: 999px; white-space: nowrap; }
+
+    /* ==================== SLIDE 4: OUTUBRO ==================== */
+    .oct-hero-card {
+      position: relative;
+      background: linear-gradient(135deg, #f83d03 0%, #c72d00 100%);
+      border: 2px solid rgba(255, 255, 255, 0.34);
+      border-radius: 20px;
+      padding: 19px 16px 17px;
+      margin-bottom: 11px;
+      text-align: center;
+      box-shadow: 6px 6px 0 rgba(2, 12, 28, 0.58);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .oct-hero-card:hover { transform: translateY(-4px) scale(1.02); }
+    .oct-month-tag { position: absolute; top: -12px; right: 16px; background: #ffffff; color: var(--navy); font-family: 'Space Grotesk', sans-serif; font-size: 10.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; transform: rotate(2.5deg); }
+    .oct-giant { font-family: 'Space Grotesk', sans-serif; font-size: 3.2rem; font-weight: 700; line-height: 1; }
+    .oct-giant-sub { font-size: 0.83rem; color: rgba(255, 255, 255, 0.94); margin-top: 6px; }
+
+    .oct-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .oct-tile {
+      background: rgba(4, 29, 66, 0.78);
+      border: 1.5px solid rgba(125, 211, 252, 0.28);
+      border-radius: 16px;
+      padding: 13px 12px;
+      box-shadow: 4px 4px 0 rgba(2, 12, 28, 0.48);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.18s ease;
+    }
+
+    .oct-tile:hover { transform: translateY(-4px) scale(1.03); border-color: var(--orange); }
+    .oct-tile.is-match { border-color: var(--orange); box-shadow: 0 0 0 2px rgba(248, 61, 3, 0.35), 4px 4px 0 rgba(2, 12, 28, 0.48); }
+    .oct-tile.wide { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .oct-val { font-family: 'Space Grotesk', sans-serif; font-size: 1.52rem; font-weight: 700; line-height: 1.08; }
+    .oct-tile.highlight-blue .oct-val { color: #7dd3fc; }
+    .oct-tile.highlight-orange .oct-val { color: #ff8a65; }
+    .oct-lbl { font-size: 0.74rem; color: rgba(255, 255, 255, 0.86); margin-top: 4px; line-height: 1.3; }
+    .oct-pill-chip { display: inline-block; margin-top: 6px; background: rgba(248, 61, 3, 0.22); border: 1px solid rgba(255, 138, 101, 0.55); color: #ffd8c7; font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+
+    /* ==================== SLIDES 5 e 6: MATERIAS E YOUTUBE ==================== */
+    .art-spotlight {
+      position: relative;
+      display: block;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--orange);
+      text-decoration: none;
+      color: #ffffff;
+      margin-bottom: 8px;
+      height: 132px;
+      box-shadow: 5px 5px 0 rgba(2, 12, 28, 0.5);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .art-spotlight:hover { transform: translateY(-3px) scale(1.015); }
+    .art-spotlight img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .art-spotlight:hover img { transform: scale(1.07); }
+    .art-spotlight-ov { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2, 16, 36, 0.14) 0%, rgba(2, 16, 36, 0.92) 86%); padding: 9px 11px; display: flex; flex-direction: column; justify-content: space-between; }
+    .spot-top-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .spot-tag { background: var(--orange); color: #ffffff; font-family: 'Space Grotesk', sans-serif; font-size: 9.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+    .spot-title { font-family: 'Space Grotesk', sans-serif; font-size: 0.88rem; font-weight: 700; line-height: 1.2; }
+
+    .bingo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(4, 29, 66, 0.72);
+      border: 1px solid rgba(125, 211, 252, 0.32);
+      border-radius: 10px;
+      padding: 5px 10px;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: #e0f2fe;
+    }
+
+    .bingo-count-pill {
+      background: var(--orange);
+      color: #ffffff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .bingo-btn {
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(4, 29, 66, 0.72);
+      color: #ffffff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+    }
+
+    .bingo-btn:hover { background: rgba(248, 61, 3, 0.36); border-color: #ff8a65; transform: scale(1.04); }
+    .bingo-btn.checked { background: var(--orange); border-color: #ffffff; color: #ffffff; }
+
+    .media-rank-list { display: flex; flex-direction: column; gap: 7px; }
+    .media-card {
+      display: flex; align-items: center; gap: 10px; padding: 7px 9px; border-radius: 13px;
+      background: rgba(4, 29, 66, 0.74); border: 1.5px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff; text-decoration: none;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .media-card:hover { background: rgba(4, 29, 66, 0.96); border-color: var(--orange); transform: translateX(5px) scale(1.01); }
+    .media-card.is-match { border-color: #38bdf8; background: rgba(2, 71, 150, 0.45); }
+
+    .media-thumb-wrap { position: relative; width: 74px; height: 46px; border-radius: 8px; overflow: hidden; flex-shrink: 0; background: #02122b; border: 1px solid rgba(255, 255, 255, 0.22); }
+    .media-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+    .media-card:hover .media-thumb-wrap img { transform: scale(1.1); }
+    .thumb-num-badge { position: absolute; top: 3px; left: 3px; width: 19px; height: 19px; border-radius: 6px; background: var(--blue); border: 1.5px solid #ffffff; color: #ffffff; font-family: 'Space Grotesk', sans-serif; font-size: 10.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .media-card.is-first .thumb-num-badge { background: var(--orange); }
+    .play-chip { position: absolute; right: 4px; bottom: 4px; width: 19px; height: 19px; border-radius: 50%; background: rgba(248, 61, 3, 0.94); color: #ffffff; font-size: 9px; display: flex; align-items: center; justify-content: center; }
+    .rank-body { min-width: 0; flex: 1; }
+    .rank-title { font-size: 0.77rem; font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .rank-meta { margin-top: 3px; font-size: 10.5px; color: #93c5fd; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .media-card.is-first .rank-meta { color: #ffb199; }
+    .match-tag { background: #38bdf8; color: #02122b; font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 800; padding: 1px 6px; border-radius: 999px; }
+
+    .yt-footer-strip { margin-top: 10px; display: flex; justify-content: space-between; gap: 6px; background: rgba(248, 61, 3, 0.22); border: 1.5px solid rgba(255, 138, 101, 0.55); border-radius: 12px; padding: 8px 11px; font-size: 11px; color: #ffe4d6; }
+    .yt-footer-strip strong { color: #ffffff; }
+
+    /* ==================== SLIDE 7: 46 INTERATIVOS ==================== */
+    .specials-hero { display: flex; align-items: center; gap: 11px; margin-bottom: 12px; }
+    .specials-badge-num { background: var(--orange); color: #ffffff; font-family: 'Space Grotesk', sans-serif; font-size: 2.05rem; font-weight: 700; line-height: 1; padding: 10px 14px; border-radius: 16px; transform: rotate(-3deg); box-shadow: 4px 4px 0 rgba(2, 12, 28, 0.55); flex-shrink: 0; }
+    .special-visual-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+    .special-shot-card {
+      position: relative;
+      display: flex; flex-direction: column; border-radius: 14px; overflow: hidden;
+      background: rgba(4, 29, 66, 0.84); border: 1.5px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff; text-decoration: none; box-shadow: 4px 4px 0 rgba(2, 12, 28, 0.45);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.16s ease;
+    }
+
+    .special-shot-card:hover { transform: translateY(-5px) scale(1.02); border-color: var(--orange); }
+    .special-shot-card.is-rec { border-color: #38bdf8; }
+    .rec-badge { display: none; position: absolute; top: 6px; right: 6px; background: var(--orange); color: #ffffff; font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 999px; z-index: 2; }
+    .special-shot-card.is-rec .rec-badge { display: inline-block; }
+
+    .shot-img-wrap { height: 96px; background: #02122b; overflow: hidden; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+    .shot-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform 0.32s ease; }
+    .special-shot-card:hover .shot-img-wrap img { transform: scale(1.08); }
+    .shot-body { padding: 8px 9px 9px; }
+    .shot-tag { font-size: 9.5px; font-weight: 700; text-transform: uppercase; color: #7dd3fc; margin-bottom: 2px; }
+    .shot-name { font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700; line-height: 1.2; }
+    .shot-cta { font-size: 10px; color: #ffb199; font-weight: 600; margin-top: 4px; }
+
+    /* ==================== SLIDE 8: SURPRESA AUDIO DE JAMILDO + CARD PNG + COMUNIDADE ==================== */
+    .ending-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: rgba(4, 29, 66, 0.56);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 3px;
+      margin-bottom: 10px;
+    }
+
+    .end-tab {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.86);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .end-tab.active { background: #ffffff; color: var(--navy); }
+
+    .end-pane { display: none; flex-direction: column; gap: 9px; flex: 1; justify-content: center; }
+    .end-pane.active { display: flex; }
+
+    /* Player de Audio Surpresa de Jamildo Melo */
+    .audio-surprise-card {
+      background: var(--navy-deep);
+      border: 2px solid rgba(255, 255, 255, 0.32);
+      border-radius: 18px;
+      padding: 12px 13px;
+      box-shadow: 5px 5px 0 rgba(2, 12, 28, 0.52);
+    }
+
+    .audio-top-tag {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .audio-badge {
+      background: var(--orange);
+      color: #ffffff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .audio-speed-btn {
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .audio-player-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .audio-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--orange);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .audio-play-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: #ffffff;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .audio-play-btn:hover { transform: scale(1.08); background: #fff4f0; }
+
+    .wave-area {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .wave-bars {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 26px;
+      cursor: pointer;
+    }
+
+    .w-bar {
+      flex: 1;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.32);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .w-bar.played { background: var(--orange-glow); }
+
+    .audio-surprise-card.playing .w-bar {
+      animation: waveDance 0.75s ease-in-out infinite alternate;
+    }
+
+    .audio-surprise-card.playing .w-bar:nth-child(odd) { animation-delay: -0.25s; }
+    .audio-surprise-card.playing .w-bar:nth-child(3n) { animation-delay: -0.45s; }
+
+    @keyframes waveDance {
+      from { transform: scaleY(0.62); }
+      to   { transform: scaleY(1.18); }
+    }
+
+    .audio-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .audio-transcript-btn {
+      border: none;
+      background: transparent;
+      color: #7dd3fc;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .audio-transcript-box {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.75rem;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .audio-transcript-box.open { display: block; }
+
+    .audio-demo-note {
+      margin-top: 6px;
+      font-size: 10.5px;
+      color: #ffb199;
+      display: none;
+    }
+
+    .audio-demo-note.show { display: block; }
+
+    /* Card de Declaracao Oficial de Jamildo + controles */
+    .share-card-preview {
+      position: relative;
+      overflow: hidden;
+      border-radius: 17px;
+      padding: 11px 13px 10px;
+      background:
+        radial-gradient(rgba(255, 255, 255, 0.1) 1.2px, transparent 1.2px),
+        radial-gradient(circle at 90% 10%, rgba(248, 61, 3, 0.42), transparent 48%),
+        linear-gradient(155deg, #02122b 0%, #024796 100%);
+      background-size: 14px 14px, 100% 100%, 100% 100%;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 5px 5px 0 rgba(2, 16, 36, 0.52);
+      color: #ffffff;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .share-card-preview[data-card-theme="orange"] {
+      background:
+        radial-gradient(rgba(255, 255, 255, 0.12) 1.2px, transparent 1.2px),
+        linear-gradient(155deg, #f83d03 0%, #b82600 58%, #041d42 100%);
+      background-size: 14px 14px, 100% 100%;
+    }
+
+    .share-card-preview[data-card-theme="light"] {
+      background:
+        radial-gradient(rgba(2, 71, 150, 0.08) 1.2px, transparent 1.2px),
+        linear-gradient(160deg, #f8fafc 0%, #eef4fc 100%);
+      background-size: 14px 14px, 100% 100%;
+      color: #041d42;
+      border-color: #024796;
+    }
+
+    .scp-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .scp-logo-pill { display: inline-flex; align-items: center; padding: 2px 0; border-radius: 6px; }
+    .share-card-preview[data-card-theme="light"] .scp-logo-pill { background: #024796; padding: 3px 8px; }
+    .scp-logo-pill img { height: 15px; width: auto; display: block; }
+    .scp-badge { font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 700; background: var(--orange); color: #ffffff; padding: 2px 8px; border-radius: 999px; }
+
+    .scp-hero-row { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
+    .scp-jamildo-pic {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2.5px solid var(--orange);
+      object-fit: cover;
+      object-position: center top;
+      flex-shrink: 0;
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .scp-declara {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #bae6fd;
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+
+    .share-card-preview[data-card-theme="orange"] .scp-declara { color: #ffe4d6; }
+    .share-card-preview[data-card-theme="light"] .scp-declara { color: #024796; }
+
+    .scp-role { font-family: 'Space Grotesk', sans-serif; font-size: 1.22rem; font-weight: 700; line-height: 1.06; }
+
+    .scp-proofs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .scp-proof-chip {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .share-card-preview[data-card-theme="light"] .scp-proof-chip {
+      background: rgba(2, 71, 150, 0.1);
+      border-color: rgba(2, 71, 150, 0.25);
+      color: #041d42;
+    }
+
+    .scp-stat-line {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #7dd3fc;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .share-card-preview[data-card-theme="orange"] .scp-stat-line { color: #ffffff; }
+    .share-card-preview[data-card-theme="light"] .scp-stat-line { color: #f83d03; border-top-color: rgba(2, 71, 150, 0.18); }
+
+    .card-custom-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-name-input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.34);
+      background: rgba(4, 29, 66, 0.72);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.76rem;
+      outline: none;
+    }
+
+    .card-name-input::placeholder { color: rgba(255, 255, 255, 0.66); }
+    .card-name-input:focus { border-color: #ffffff; background: rgba(4, 29, 66, 0.92); }
+
+    .theme-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(4, 29, 66, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 4px 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .theme-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .theme-dot[data-ct="blue"] { background: linear-gradient(135deg, #02122b, #024796); }
+    .theme-dot[data-ct="orange"] { background: linear-gradient(135deg, #f83d03, #b82600); }
+    .theme-dot[data-ct="light"] { background: #f8fafc; }
+    .theme-dot.active { border-color: #ffffff; transform: scale(1.16); box-shadow: 0 0 0 2px #f83d03; }
+
+    .card-privacy-note {
+      font-size: 10px;
+      line-height: 1.3;
+      color: rgba(255, 255, 255, 0.88);
+      text-align: center;
+      margin-top: -3px;
+    }
+
+    .share-actions-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 7px;
+    }
+
+    .btn-download-png {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: none;
+      background: #ffffff;
+      color: var(--navy);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(2, 16, 36, 0.4);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.14s ease;
+    }
+
+    .btn-download-png:hover { transform: translateY(-2px) scale(1.02); background: #fff4f0; }
+
+    .btn-copy-wa {
+      width: 100%;
+      padding: 10px 10px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      background: rgba(4, 29, 66, 0.72);
+      color: #ffffff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.14s ease;
+    }
+
+    .btn-copy-wa:hover { transform: translateY(-2px); background: rgba(4, 29, 66, 0.94); }
+
+    .missing-net-tag {
+      background: var(--orange);
+      color: #ffffff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+
+    .unlock-teaser-box {
+      background: var(--navy-deep);
+      border: 2px dashed rgba(255, 255, 255, 0.34);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .unlock-teaser-box h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; }
+    .unlock-teaser-box p { font-size: 0.8rem; color: rgba(255, 255, 255, 0.86); line-height: 1.4; }
+
+    /* Aba Comunidade */
+    .comm-poster-head { display: flex; align-items: center; gap: 12px; background: var(--navy-deep); border: 2px solid rgba(255, 255, 255, 0.28); border-radius: 18px; padding: 12px 13px; box-shadow: 5px 5px 0 rgba(2, 12, 28, 0.5); }
+    .comm-j-logo { width: 50px; height: 50px; border-radius: 50%; border: 2.5px solid #ffffff; box-shadow: 0 0 0 5px rgba(248, 61, 3, 0.35); flex-shrink: 0; }
+    .comm-big-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 700; line-height: 1; }
+    .comm-big-sub { font-size: 0.75rem; color: rgba(255, 255, 255, 0.85); margin-top: 3px; }
+
+    .growth-bars-box { background: rgba(4, 29, 66, 0.7); border: 1.5px solid rgba(255, 255, 255, 0.22); border-radius: 15px; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }
+    .g-row { display: flex; flex-direction: column; gap: 3px; }
+    .g-row-top { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; }
+    .g-row-top span:last-child { font-family: 'Space Grotesk', sans-serif; color: #7dd3fc; }
+    .g-row:first-child .g-row-top span:last-child { color: #ffb199; }
+    .g-track { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+    .g-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #3b82f6); }
+    .g-row:first-child .g-fill { background: linear-gradient(90deg, #ff8a65, #f83d03); }
+
+    .comm-links { display: grid; grid-template-columns: 1fr; gap: 7px; }
+    .social-cta { display: flex; align-items: center; justify-content: space-between; padding: 10px 13px; border-radius: 13px; background: rgba(4, 29, 66, 0.74); border: 1.5px solid rgba(255, 255, 255, 0.26); color: #ffffff; text-decoration: none; font-size: 0.8rem; font-weight: 700; transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease; }
+    .social-cta-left { display: inline-flex; align-items: center; gap: 9px; }
+    .social-cta.primary { background: #ffffff; border-color: #ffffff; color: var(--navy); box-shadow: 0 8px 20px rgba(2, 16, 36, 0.35); }
+    .social-cta:hover { transform: translateY(-2px) scale(1.015); background: rgba(4, 29, 66, 0.94); }
+    .social-cta.primary:hover { background: #fff4f0; }
+
+    /* ==================== RODAPE NAVEGACAO ==================== */
+    .story-nav {
+      position: relative;
+      z-index: 15;
+      padding: 10px 16px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(2, 16, 36, 0.56);
+      backdrop-filter: blur(8px);
+      flex-shrink: 0;
+    }
+
+    .nav-btn { border: 1.5px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.08); color: #ffffff; font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 7px 14px; border-radius: 999px; cursor: pointer; transition: background 0.15s ease, transform 0.14s ease; }
+    .nav-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.2); transform: translateY(-1px); }
+    .nav-btn.next-btn { background: #ffffff; color: var(--navy); border-color: #ffffff; }
+    .nav-btn.next-btn:hover:not(:disabled) { background: #fff4f0; }
+    .nav-btn:disabled { opacity: 0.35; cursor: default; }
+    .slide-counter { font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 700; color: rgba(255, 255, 255, 0.84); }
+
+    .source-foot { max-width: 448px; text-align: center; font-size: 11px; color: rgba(255, 255, 255, 0.64); line-height: 1.4; }
+
+    @media (max-width: 480px) {
+      .stage-shell { padding: 0; }
+      .wrapped-frame { max-width: 100%; height: 100vh; max-height: none; min-height: 100vh; border-radius: 0; border: none; }
+      .source-foot { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-shell">
+    <main class="wrapped-frame" id="wrapped-frame" data-theme="default" data-pattern="poster" aria-label="Retrospectiva 2026 Jamildo.com">
+      <div class="wrapped-bg"></div>
+
+      <!-- CAMADA DE ESTAMPAS (ZERO ESTRELAS) -->
+      <div class="pattern-layer" aria-hidden="true">
+        <div class="pat pat-poster"><div class="poster-2026-bg">2026<br/>2026</div></div>
+        <div class="pat pat-grid"></div>
+        <div class="pat pat-stripes"></div>
+        <div class="pat pat-radar">
+          <svg class="radar-rings-svg" viewBox="0 0 300 300" fill="none">
+            <circle cx="150" cy="150" r="35" stroke="#f83d03" stroke-width="2"/>
+            <circle cx="150" cy="150" r="70" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="8 6"/>
+            <circle cx="150" cy="150" r="108" stroke="#ffffff" stroke-width="1.2" opacity="0.5"/>
+            <circle cx="150" cy="150" r="142" stroke="#f83d03" stroke-width="1.5" stroke-dasharray="4 6"/>
+          </svg>
+        </div>
+        <div class="pat pat-halftone"></div>
+        <div class="pat pat-dots"></div>
+        <div class="pat pat-blueprint"></div>
+        <div class="pat pat-burst"></div>
+      </div>
+
+      <!-- Topo Stories -->
+      <header class="story-top">
+        <div class="progress-bars" id="progress-bars" role="tablist" aria-label="Etapas da retrospectiva"></div>
+        <div class="story-bar-meta">
+          <div class="brand-mini">
+            <img src="./logo-jamildo-branca.png" alt="Jamildo.com" onerror="this.src='https://jamildo.com/media/uploads/brancologojamildo_6xe6mA0.png'" />
+            <span class="year-chip">Recap 2026</span>
+          </div>
+          <button type="button" class="ctrl-pill" id="btn-auto">Auto: Off</button>
+        </div>
+      </header>
+
+      <!-- Slides (8 telas: Capa -> Pesquisa Personalizadora opcional -> 5 telas personalizadas -> Surpresa + PNG + Comunidade) -->
+      <div class="slides-viewport" id="slides-viewport">
+
+        <!-- SLIDE 1: CAPA -->
+        <section class="slide active" data-theme="default" data-pattern="poster">
+          <div class="j-seal-wrap" title="Jamildo.com 2026">
+            <svg class="j-seal-ring" viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <path id="stamp-circle" d="M 60,60 m -43,0 a 43,43 0 1,1 86,0 a 43,43 0 1,1 -86,0" />
+              </defs>
+              <circle cx="60" cy="60" r="55" fill="rgba(4,29,66,0.68)" stroke="#f83d03" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <text fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="8.4" font-weight="700" letter-spacing="1.15">
+                <textPath href="#stamp-circle">PERNAMBUCO • RECIFE • JAMILDO.COM • 2026 • </textPath>
+              </text>
+            </svg>
+            <img class="j-seal-logo" src="./logo-j.png" alt="Logo J Jamildo.com" />
+          </div>
+
+          <div class="cover-center">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Edição Especial</div>
+            <h1 class="cover-title">
+              O ano que<br/>Pernambuco viveu<br/>
+              <span class="cover-highlight">com a gente</span>
+            </h1>
+            <p class="slide-sub" style="margin-bottom:2px;">
+              Responda <strong>5 toques rápidos</strong> para personalizar sua Retrospectiva 2026, montar seu <strong>card oficial</strong> e ouvir um <strong>recadinho de Jamildo Melo</strong> no final.
+            </p>
+
+            <div class="cover-mosaic">
+              <div class="mosaic-thumb" onclick="window.__goSlide(4)">
+                <img src="https://jamildo.com/media/_versions/2026/08/predio-alepe_widelg.jpg" alt="Alepe" />
+                <span class="mosaic-cap">Mais lidas</span>
+              </div>
+              <div class="mosaic-thumb" onclick="window.__goSlide(5)">
+                <img src="https://i.ytimg.com/vi/l-d72a5lrE8/hqdefault.jpg" alt="PodJá ao vivo" />
+                <span class="mosaic-cap">PodJá Ao Vivo</span>
+              </div>
+              <div class="mosaic-thumb" onclick="window.__goSlide(6)">
+                <img src="https://cynaramaira.github.io/mapaeleicao2026br/preview.png" alt="Mapas interativos" />
+                <span class="mosaic-cap">46 Interativos</span>
+              </div>
+            </div>
+
+            <button type="button" class="cta-start" id="btn-start">
+              Personalizar minha retrospectiva →
+            </button>
+            <button type="button" class="skip-link-cover" id="btn-skip-from-cover">
+              Pular personalização e ir direto para os números
+            </button>
+          </div>
+        </section>
+
+        <!-- SLIDE 2: PESQUISA ANONIMA DE 5 TOQUES (PERSONALIZA OS SLIDES SEGUINTES!) -->
+        <section class="slide v-center" data-theme="survey" data-pattern="grid">
+          <div class="survey-top-bar">
+            <div class="eyebrow" style="margin-bottom:0;"><span class="eyebrow-dot"></span> Sua Retrospectiva</div>
+            <button type="button" class="btn-skip-survey" id="btn-skip-survey">Pular →</button>
+          </div>
+
+          <h2 class="slide-title" style="font-size:1.45rem;margin-bottom:6px;">Personalize seu Recap 2026</h2>
+          <div class="anon-pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            100% anônimo: você não será identificado
+          </div>
+
+          <div class="survey-card" id="survey-box"></div>
+        </section>
+
+        <!-- SLIDE 3: NUMEROS DE 2026 (PERSONALIZADO PELA FREQUENCIA E CANAL) -->
+        <section class="slide v-center" data-theme="orange" data-pattern="stripes">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> <span id="s3-eyebrow">Você fez parte disso</span></div>
+          <h2 class="slide2-title" id="s3-title">Pernambuco inteiro<br/><span>passou por aqui</span></h2>
+
+          <div class="personal-callout" id="s3-personal"></div>
+
+          <div class="ticker-ribbon" aria-hidden="true">
+            <div class="ticker-track">
+              • +16,4 MILHÕES NAS REDES • 4.179 MATÉRIAS • 37.490 HORAS NO YOUTUBE • 46 INTERATIVOS • 218 MIL CONECTADOS &nbsp;&nbsp; • +16,4 MILHÕES NAS REDES • 4.179 MATÉRIAS • 37.490 HORAS NO YOUTUBE • 46 INTERATIVOS • 218 MIL CONECTADOS &nbsp;&nbsp;
+            </div>
+          </div>
+
+          <div class="hero-big-box">
+            <span class="sticker-pill" id="s3-sticker">RECORDE DO ANO</span>
+            <div class="giant-num" id="count-total-views">16,4M+</div>
+            <div class="giant-label">visualizações somando Instagram e YouTube em 2026</div>
+          </div>
+
+          <div class="stat-stack">
+            <div class="stat-tile tilt-l">
+              <div class="tile-val">4.179</div>
+              <div class="tile-lbl">matérias publicadas (1,9 milhão de palavras)</div>
+              <span class="mini-sticker">≈ 23 LIVROS</span>
+            </div>
+            <div class="stat-tile tilt-r">
+              <div class="tile-val">37.490 h</div>
+              <div class="tile-lbl">assistidas no YouTube do portal</div>
+              <span class="mini-sticker">+4 ANOS DE PLAY</span>
+            </div>
+            <div class="stat-tile wide">
+              <div>
+                <div class="tile-val">15,7 milhões</div>
+                <div class="tile-lbl">visualizações no Instagram em 2026 (jan a nov)</div>
+              </div>
+              <span class="tile-badge">218 mil+ redes</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 4: SO OUTUBRO (PERSONALIZADO PELOS CANAIS QUE O LEITOR USA) -->
+        <section class="slide v-center" data-theme="election" data-pattern="radar">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Mês das Eleições 2026</div>
+          <h2 class="slide-title">Em outubro, você decidiu o voto com a gente</h2>
+          <p class="slide-sub" id="s4-sub">Apuração ao vivo, debates e cobertura minuto a minuto fizeram de outubro o maior mês do ano no <strong>jamildo.com</strong>.</p>
+
+          <div class="oct-hero-card">
+            <span class="oct-month-tag">SÓ EM OUTUBRO</span>
+            <div class="oct-giant" id="count-oct-views">2,8M</div>
+            <div class="oct-giant-sub">visualizações somando site, Instagram e YouTube em 31 dias</div>
+          </div>
+
+          <div class="oct-grid">
+            <div class="oct-tile highlight-orange" id="oct-tile-ig">
+              <div class="oct-val">2,22 mi</div>
+              <div class="oct-lbl">visualizações no Instagram em outubro</div>
+            </div>
+            <div class="oct-tile highlight-blue" id="oct-tile-yt">
+              <div class="oct-val">446,2 mil</div>
+              <div class="oct-lbl">visualizações no YouTube</div>
+              <span class="oct-pill-chip">60% DO ANO TODO</span>
+            </div>
+            <div class="oct-tile wide">
+              <div>
+                <div class="oct-val">132.933</div>
+                <div class="oct-lbl">visualizações no site · 365 matérias e 32 vídeos no YouTube</div>
+              </div>
+              <span class="tile-badge">Recorde 2026</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 5: TOP 5 MATERIAS MAIS LIDAS + BINGO "LI ESSA!" -->
+        <section class="slide v-center" data-theme="news" data-pattern="halftone">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Escolha dos leitores</div>
+          <h2 class="slide-title" style="margin-bottom:5px;">Top 5 matérias mais lidas</h2>
+          <p class="slide-sub" id="s5-sub" style="margin-bottom:7px;">Serviço, tarifa de ônibus e resultado das urnas lideraram o site.</p>
+
+          <div class="bingo-bar">
+            <span>Marque <strong>Li essa</strong> nas que você acompanhou (entra no card!):</span>
+            <span class="bingo-count-pill" id="bingo-counter">0 / 5</span>
+          </div>
+
+          <a class="art-spotlight" href="https://jamildo.com/economia/o-que-abre-e-o-que-fecha-no-recife-no-feriado-de-nossa-senhora-da-conceicao.html" target="_blank" rel="noopener noreferrer">
+            <img src="https://jamildo.com/media/_versions/2024/12/comercio-ruas-pessoas-recife_widelg.jpg" alt="Comércio no Recife" />
+            <div class="art-spotlight-ov">
+              <div class="spot-top-row">
+                <span class="spot-tag" id="s5-spot-tag">#1 MAIS LIDA · ECONOMIA</span>
+                <button type="button" class="bingo-btn" id="bingo-art-1" data-art-id="1">Li essa</button>
+              </div>
+              <div class="spot-title">O que abre e o que fecha no Recife no feriado de Nossa Senhora da Conceição ↗</div>
+            </div>
+          </a>
+
+          <div class="media-rank-list" id="top-articles-list"></div>
+        </section>
+
+        <!-- SLIDE 6: TOP 5 YOUTUBE (ADAPTADO AO FORMATO DE VIDEO FAVORITO) -->
+        <section class="slide v-center" data-theme="youtube" data-pattern="dots">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Play no YouTube</div>
+          <h2 class="slide-title">Top 5 vídeos mais assistidos</h2>
+          <p class="slide-sub" id="s6-sub" style="margin-bottom:9px;">Entre Shorts de bastidor e entrevistas ao vivo no PodJá, o canal somou <strong>741,8 mil visualizações</strong>.</p>
+
+          <div class="media-rank-list" id="top-youtube-list"></div>
+
+          <div class="yt-footer-strip">
+            <span><strong>+2.421</strong> inscritos</span>
+            <span><strong>495,2 mil</strong> Shorts</span>
+            <span><strong>68,1 mil</strong> ao vivo</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 7: 46 ESPECIAIS INTERATIVOS (DESTACA RECOMENDADO PELO DESEJO DE 2027) -->
+        <section class="slide v-center" data-theme="sky" data-pattern="blueprint">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Jornalismo de dados</div>
+          <div class="specials-hero">
+            <span class="specials-badge-num">46</span>
+            <div>
+              <h2 class="slide-title" style="margin-bottom:2px;font-size:1.34rem;">especiais interativos</h2>
+              <p class="slide-sub" id="s7-sub" style="margin-bottom:0;font-size:0.78rem;">Mapas e painéis publicados nas matérias do portal em 2026. Clique para ler e explorar:</p>
+            </div>
+          </div>
+
+          <div class="special-visual-grid">
+            <a class="special-shot-card" data-tags="obras,mapas" href="https://jamildo.com/politica/radar-da-transparencia-pernambuco-e-2-mais-transparente-recife-e-jaboatao-acima-dos-95-e-alepe-fica-abaixo-da-media.html" target="_blank" rel="noopener noreferrer">
+              <span class="rec-badge">SEU FORMATO FAVORITO</span>
+              <div class="shot-img-wrap"><img src="https://cynaramaira.github.io/radardatransparenciape2026/preview.png" alt="Radar da Transparência PE 2026" /></div>
+              <div class="shot-body">
+                <div class="shot-tag">Transparência PE</div>
+                <div class="shot-name">Radar da Transparência 2026</div>
+                <div class="shot-cta">Ver matéria no portal ↗</div>
+              </div>
+            </a>
+
+            <a class="special-shot-card" data-tags="bastidores,obras" href="https://jamildo.com/politica/campanha-dos-deputados-estaduais-eleitos-custou-r-336-milhoes.html" target="_blank" rel="noopener noreferrer">
+              <span class="rec-badge">SEU FORMATO FAVORITO</span>
+              <div class="shot-img-wrap"><img src="https://cynaramaira.github.io/gastoscampanha2026alepe/preview.png" alt="Gastos de Campanha Alepe 2026" /></div>
+              <div class="shot-body">
+                <div class="shot-tag">Alepe · Contas</div>
+                <div class="shot-name">Gastos de campanha na Alepe</div>
+                <div class="shot-cta">Ver matéria no portal ↗</div>
+              </div>
+            </a>
+
+            <a class="special-shot-card" data-tags="mapas,interior" href="https://jamildo.com/politica/onde-lula-e-flavio-bolsonaro-ganharam-em-cada-estado-do-brasil-veja-mapa-com-voto-de-cada-municipio.html" target="_blank" rel="noopener noreferrer">
+              <span class="rec-badge">SEU FORMATO FAVORITO</span>
+              <div class="shot-img-wrap"><img src="https://cynaramaira.github.io/mapaeleicao2026br/preview.png" alt="Mapa das Eleições 2026" /></div>
+              <div class="shot-body">
+                <div class="shot-tag">TSE · 1º e 2º turno</div>
+                <div class="shot-name">Mapa voto a voto no Brasil</div>
+                <div class="shot-cta">Ver matéria no portal ↗</div>
+              </div>
+            </a>
+
+            <a class="special-shot-card" data-tags="economia,bastidores" href="https://jamildo.com/politica/como-votaram-os-deputados-de-pernambuco-no-texto-do-ajuste-fiscal-confira.html" target="_blank" rel="noopener noreferrer">
+              <span class="rec-badge">SEU FORMATO FAVORITO</span>
+              <div class="shot-img-wrap"><img src="https://cynaramaira.github.io/ajustefiscal2026deputados/preview.png" alt="Ajuste Fiscal PLP 299/26" /></div>
+              <div class="shot-body">
+                <div class="shot-tag">Câmara · PLP 299/26</div>
+                <div class="shot-name">Voto da bancada no Ajuste Fiscal</div>
+                <div class="shot-cta">Ver matéria no portal ↗</div>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- SLIDE 8: CARD PERSONALIZADO (DECLARACAO DE JAMILDO) + RECADINHO EM AUDIO + COMUNIDADE -->
+        <section class="slide" data-theme="orange" data-pattern="burst">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> <span id="s8-eyebrow">Seu encerramento 2026</span></div>
+
+          <div class="ending-switcher" role="tablist" aria-label="Escolha o que ver no encerramento">
+            <button type="button" class="end-tab active" data-end="recadinho">Card + Recadinho</button>
+            <button type="button" class="end-tab" data-end="comunidade">Quero fazer parte!</button>
+          </div>
+
+          <!-- ABA 1: RECADINHO DE JAMILDO + CARD DECLARACAO PERSONALIZADO -->
+          <div class="end-pane active" id="end-pane-recadinho">
+            <!-- Conteudo desbloqueado para quem respondeu -->
+            <div id="unlocked-reward" style="display:none;flex-direction:column;gap:8px;">
+              <!-- PLAYER DE AUDIO RECADINHO DE JAMILDO MELO -->
+              <div class="audio-surprise-card" id="audio-card" style="padding:10px 12px;">
+                <div class="audio-top-tag" style="margin-bottom:6px;">
+                  <span class="audio-badge">Recadinho de Jamildo Melo</span>
+                  <button type="button" class="audio-speed-btn" id="btn-audio-speed">1x</button>
+                </div>
+                <div class="audio-player-row">
+                  <img class="audio-avatar" src="./jamildo-avatar.jpg" alt="Jamildo Melo" onerror="this.src='./logo-j.png'" />
+                  <button type="button" class="audio-play-btn" id="btn-audio-play" aria-label="Tocar recadinho em áudio de Jamildo Melo">▶</button>
+                  <div class="wave-area">
+                    <div class="wave-bars" id="wave-bars"></div>
+                    <div class="audio-meta-row">
+                      <span id="audio-time">0:00 / 0:26</span>
+                      <button type="button" class="audio-transcript-btn" id="btn-transcript">Ler legenda</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="audio-transcript-box" id="audio-transcript">
+                  “Olá, internautas! Aqui é Jamildo Melo. Quero agradecer demais por vocês terem acompanhado o site jamildo.com em 2026 e por ter dedicado esses segundos para responder à nossa pesquisa. A sua opinião ajuda a nossa redação a fazer um jornalismo ainda mais assertivo e útil para Pernambuco em 2027. Um grande abraço e feliz ano novo a todos!”
+                </div>
+                <div class="audio-demo-note" id="audio-demo-note">
+                  Prévia visual: salve o áudio real como <strong>recado-jamildo.mp3</strong> na pasta do projeto para tocar automaticamente.
+                </div>
+                <audio id="jamildo-audio" preload="metadata" src="./recado-jamildo.mp3"></audio>
+              </div>
+
+              <!-- CARD DECLARACAO OFICIAL DE JAMILDO MELO -->
+              <div class="share-card-preview" id="share-card-preview" data-card-theme="blue">
+                <div class="scp-top">
+                  <span class="scp-logo-pill"><img src="./logo-jamildo-branca.png" alt="Jamildo.com" /></span>
+                  <span class="scp-badge" id="scp-fidelidade">LEITOR RAIZ</span>
+                </div>
+                <div class="scp-hero-row">
+                  <img class="scp-jamildo-pic" src="./jamildo-declara.jpg" alt="Jamildo Melo declarando seu perfil 2026" />
+                  <div style="min-width:0;flex:1;">
+                    <div class="scp-declara" id="scp-declara">Jamildo Melo me declara no Recap 2026:</div>
+                    <div class="scp-role" id="scp-role">Fiscal de Bastidor</div>
+                  </div>
+                </div>
+                <div class="scp-proofs" id="scp-proofs"></div>
+                <div class="scp-stat-line" id="scp-wish">Pedido para 2027: Fiscalizar obras e promessas</div>
+              </div>
+
+              <!-- CAMPO DE NOME OPCIONAL (SO LOCAL NO APARELHO) + COR DO CARD -->
+              <div class="card-custom-bar">
+                <input type="text" class="card-name-input" id="card-name-input" maxlength="26" placeholder="Seu nome ou @ no card (opcional)..." />
+                <div class="theme-dots" aria-label="Cor do card PNG">
+                  <button type="button" class="theme-dot active" data-ct="blue" title="Azul Jamildo"></button>
+                  <button type="button" class="theme-dot" data-ct="orange" title="Laranja Bastidor"></button>
+                  <button type="button" class="theme-dot" data-ct="light" title="Claro Jornal"></button>
+                </div>
+              </div>
+              <div class="card-privacy-note">
+                Seu nome fica só no seu aparelho para gerar o PNG e <strong>não é salvo</strong> na pesquisa.
+              </div>
+
+              <div class="share-actions-row">
+                <button type="button" class="btn-download-png" id="btn-download-png">
+                  Baixar card PNG (9:16)
+                </button>
+                <button type="button" class="btn-copy-wa" id="btn-copy-wa">
+                  Copiar p/ WhatsApp
+                </button>
+              </div>
+            </div>
+
+            <!-- Teaser se a pessoa pulou a pesquisa no Slide 2 -->
+            <div class="unlock-teaser-box" id="locked-teaser">
+              <img class="comm-j-logo" src="./jamildo-avatar.jpg" alt="Jamildo Melo" style="object-fit:cover;" />
+              <h3>Faltou personalizar o seu!</h3>
+              <p>Responda 5 toques rápidos (25 segundos, 100% anônimo) para gerar seu <strong>Card oficial declarado por Jamildo Melo</strong> e ouvir o <strong>recadinho da redação</strong>.</p>
+              <button type="button" class="btn-download-png" id="btn-back-to-survey">
+                Responder agora (25s) →
+              </button>
+            </div>
+          </div>
+
+          <!-- ABA 2: QUERO FAZER PARTE! -->
+          <div class="end-pane" id="end-pane-comunidade">
+            <div class="comm-poster-head">
+              <img class="comm-j-logo" src="./logo-j.png" alt="Jamildo.com" />
+              <div>
+                <div class="comm-big-num">218 mil+</div>
+                <div class="comm-big-sub">pessoas acompanhando Pernambuco com o <strong>jamildo.com</strong></div>
+              </div>
+            </div>
+
+            <div class="growth-bars-box">
+              <div class="g-row">
+                <div class="g-row-top"><span>YouTube (PodJá e Giro)</span><span>+38,5% em 2026</span></div>
+                <div class="g-track"><div class="g-fill" style="width:100%;"></div></div>
+              </div>
+              <div class="g-row">
+                <div class="g-row-top"><span>TikTok</span><span>+23,3% em 2026</span></div>
+                <div class="g-track"><div class="g-fill" style="width:68%;"></div></div>
+              </div>
+              <div class="g-row">
+                <div class="g-row-top"><span>Canal do WhatsApp</span><span>+22,1% em 2026</span></div>
+                <div class="g-track"><div class="g-fill" style="width:64%;"></div></div>
+              </div>
+              <div class="g-row">
+                <div class="g-row-top"><span>Instagram (40,8 mil+)</span><span>+19,4% em 2026</span></div>
+                <div class="g-track"><div class="g-fill" style="width:56%;"></div></div>
+              </div>
+            </div>
+
+            <p id="comm-personal-cta" style="font-size:0.79rem;font-weight:700;color:#ffffff;text-align:center;line-height:1.35;">
+              Quer fazer parte dessa comunidade e não perder os bastidores de 2027? Escolha por onde acompanhar:
+            </p>
+
+            <div class="comm-links" id="comm-links">
+              <a class="social-cta primary" data-net="WhatsApp" href="https://whatsapp.com/channel/0029VayT8guId7nVwVcKUW2A" target="_blank" rel="noopener noreferrer">
+                <span class="social-cta-left">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.3L3 20.5l1.8-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg>
+                  Entrar no Canal do WhatsApp
+                </span>
+                <span>↗</span>
+              </a>
+              <a class="social-cta" data-net="YouTube" href="https://www.youtube.com/@jamildomelooficial" target="_blank" rel="noopener noreferrer">
+                <span class="social-cta-left">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15 12 10 15" fill="currentColor" stroke="none"/></svg>
+                  Inscrever-se no YouTube
+                </span>
+                <span>↗</span>
+              </a>
+              <a class="social-cta" data-net="Instagram" href="https://www.instagram.com/jamildomelo/" target="_blank" rel="noopener noreferrer">
+                <span class="social-cta-left">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                  Seguir no Instagram
+                </span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Rodape de navegacao -->
+      <nav class="story-nav" aria-label="Navegação da retrospectiva">
+        <button type="button" class="nav-btn" id="btn-prev" disabled>← Voltar</button>
+        <span class="slide-counter" id="slide-counter">1 / 8</span>
+        <button type="button" class="nav-btn next-btn" id="btn-next">Avançar →</button>
+      </nav>
+    </main>
+
+    <div class="source-foot">
+      Dados reais de 2026: YouTube Studio (741,8 mil views até 20/12), métricas oficiais das redes do portal, pico eleitoral de outubro e acervo editorial do jamildo.com (4.179 matérias).
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // URL oficial do Google Apps Script Web App (/exec) para gravar na planilha do Google Sheets:
+      const SURVEY_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbxLTGAu-eHxP-7KYoL0_WeYHnhdzo4JO-APPTVwzsasxZsluJpyvaDZbXBUB5LqROX8/exec";
+
+      const TOP_ARTICLES_REST = [
+        {
+          rank: 2,
+          cat: "servico",
+          title: "Governo de Pernambuco propõe R$ 4,95 para passagem de ônibus comum e R$ 5,25 no Trabalhador",
+          meta: "Política · Mobilidade na RMR",
+          img: "https://jamildo.com/media/_versions/2026/10/raquel-lyra-onibus-com-ar-condicionado_widelg.jpg",
+          url: "https://jamildo.com/politica/governo-de-pernambuco-propoe-valor-de-r-495-para-passagem-de-onibus-da-regiao-metropolitana-do-recife.html"
+        },
+        {
+          rank: 3,
+          cat: "politica",
+          title: "Veja os deputados federais eleitos em Pernambuco e quem não conseguiu se reeleger",
+          meta: "Eleições 2026 · Câmara Federal",
+          img: "https://jamildo.com/media/_versions/2025/09/camara-dos-deputados_widelg.jpg",
+          url: "https://jamildo.com/politica/veja-os-deputados-federais-eleitos-em-pernambuco-e-quem-nao-conseguiu-se-reeleger.html"
+        },
+        {
+          rank: 4,
+          cat: "politica",
+          title: "Veja os deputados estaduais eleitos em Pernambuco e quem não conseguiu se reeleger na eleição de 2026",
+          meta: "Eleições 2026 · Alepe",
+          img: "https://jamildo.com/media/_versions/2026/08/predio-alepe_widelg.jpg",
+          url: "https://jamildo.com/politica/veja-os-deputados-estaduais-eleitos-em-pernambuco-e-quem-nao-conseguiu-se-reeleger-na-eleicao-de-2026.html"
+        },
+        {
+          rank: 5,
+          cat: "politica",
+          title: "Pesquisa Datafolha para Governo e Senado em Pernambuco pode sair nesta quinta (28)",
+          meta: "Eleições 2026 · Pesquisas",
+          img: "https://jamildo.com/media/_versions/2026/05/raquel-lyra-joao-campos-abracam-pessoas-agenda-fim-de-semana-dia-das-maes_widelg.jpg",
+          url: "https://jamildo.com/politica/pesquisa-datafolha-para-governo-e-senado-em-pernambuco-pode-sair-nesta-quinta-28.html"
+        }
+      ];
+
+      const TOP_YOUTUBE = [
+        {
+          id: "hL3q-aY1eb8",
+          kind: "short",
+          title: "Gilson Machado conversou com Raquel para apoiar Flávio em razão de enfraquecer João",
+          meta: "207,6 mil views · Short · 22/10",
+          url: "https://youtu.be/hL3q-aY1eb8"
+        },
+        {
+          id: "l-d72a5lrE8",
+          kind: "podja",
+          title: "JONES MANOEL AO VIVO: vitória nas urnas, 2º turno e atritos com a direita no PodJá 88",
+          meta: "51,4 mil views · Live · 17/10",
+          url: "https://youtu.be/l-d72a5lrE8"
+        },
+        {
+          id: "R2hJd_QIGsQ",
+          kind: "short",
+          title: "Advogado é impedido de entrar em show beneficente em Petrolina por adesivo de Lula",
+          meta: "44,2 mil views · Short · 13/10",
+          url: "https://youtu.be/R2hJd_QIGsQ"
+        },
+        {
+          id: "GF0rsx4mw-s",
+          kind: "podja",
+          title: "Jones Manoel revela por que acha que Lula conseguirá virar e ganhar no 2º turno",
+          meta: "44,1 mil views · Corte · 21/10",
+          url: "https://youtu.be/GF0rsx4mw-s"
+        },
+        {
+          id: "r0t5JVx_7PM",
+          kind: "podja",
+          title: "Renan Santos revela estratégia para acabar com polarização na eleição 2026 (PodJá 53)",
+          meta: "43,5 mil views · Episódio · 17/01",
+          url: "https://youtu.be/r0t5JVx_7PM"
+        }
+      ];
+
+      const SURVEY_STEPS = [
+        {
+          key: "frequencia",
+          type: "single",
+          q: "Com que frequência você entra no jamildo.com?",
+          helper: "Toque em uma opção para avançar:",
+          options: [
+            { label: "Todo dia", badge: "LEITOR RAIZ" },
+            { label: "Algumas vezes por semana", badge: "FIEL DA SEMANA" },
+            { label: "Quando rola alguma bomba", badge: "RADAR DE PLANTÃO" },
+            { label: "Primeira vez por aqui", badge: "RECÉM-CHEGADO" }
+          ]
+        },
+        {
+          key: "como_chega",
+          type: "multi",
+          q: "Por onde você costuma chegar às nossas matérias?",
+          helper: "Pode marcar quantos quiser:",
+          options: [
+            "Canal do WhatsApp",
+            "Lista de transmissão de Jamildo",
+            "Stories do Instagram",
+            "Google / Busca",
+            "IA (ChatGPT, Gemini, AI Overview, Claude, Perplexity)",
+            "Newsletter",
+            "X (Twitter)",
+            "Threads",
+            "Acesso direto ao site"
+          ]
+        },
+        {
+          key: "redes_que_usa",
+          type: "multi",
+          q: "Quais redes sociais você mais usa hoje?",
+          helper: "Ajuda a gente a estar onde você está:",
+          options: ["Instagram", "WhatsApp", "YouTube", "TikTok", "X (Twitter)", "Threads", "Facebook", "Bluesky"]
+        },
+        {
+          key: "formatos",
+          type: "multi",
+          q: "Quais formatos do jamildo.com mais te prendem?",
+          helper: "Isso define o seu perfil no card final:",
+          options: [
+            "Bastidores da política",
+            "Mapas e infográficos interativos",
+            "PodJá (entrevistas completas)",
+            "Cortes curtos (Reels / Shorts / TikTok)",
+            "Giro Jamildo (resumão da semana)",
+            "Serviço (ônibus, feriados, concursos)"
+          ]
+        },
+        {
+          key: "final",
+          type: "final",
+          q: "O que você quer ver MAIS em 2027 + sua nota para o site?",
+          helper: "Escolha o que priorizar e dê uma nota rápida de 1 a 5:",
+          desejos: [
+            { label: "Mais bastidores do poder", tag: "bastidores" },
+            { label: "Fiscalizar obras e promessas", tag: "obras" },
+            { label: "Mais mapas e dados interativos", tag: "mapas" },
+            { label: "Mais Interior de PE", tag: "interior" },
+            { label: "Mais economia e bolso", tag: "economia" },
+            { label: "Mais vídeos curtos explicando tudo", tag: "videos" }
+          ]
+        }
+      ];
+
+      const ARCHETYPES = {
+        bastidor: {
+          id: "bastidor",
+          role: "Fiscal de Bastidor",
+          desc: "Você lê nas entrelinhas e não perde uma articulação na Alepe, no Campo das Princesas ou na Prefeitura do Recife."
+        },
+        dados: {
+          id: "dados",
+          role: "Explorador de Dados",
+          desc: "Adora abrir mapa interativo, checar gastos públicos e conferir voto a voto com os próprios olhos."
+        },
+        podja: {
+          id: "podja",
+          role: "Maratonista do PodJá",
+          desc: "Você dá o play: acompanha entrevistas longas, cortes quentes e transmissões ao vivo no YouTube."
+        },
+        resumo: {
+          id: "resumo",
+          role: "Fã de Resumão",
+          desc: "Curte ficar bem informado sem perder tempo, direto ao ponto nos cortes curtos e no Giro Jamildo."
+        },
+        bolso: {
+          id: "bolso",
+          role: "De Olho no Bolso",
+          desc: "Fica ligado na tarifa de ônibus, no que abre e fecha no feriado e no que mexe de verdade na rotina de PE."
+        }
+      };
+
+      const state = {
+        completed: false,
+        surveyStep: 0,
+        frequencia: "",
+        seloFidelidade: "LEITOR 2026",
+        como_chega: [],
+        redes_que_usa: [],
+        formatos: [],
+        desejo_2027: [],
+        desejoTags: [],
+        nota: 0,
+        sugestao: "",
+        archetype: ARCHETYPES.bastidor,
+        // Campos 100% locais no navegador (nunca enviados na pesquisa):
+        readBingo: [],
+        cardName: "",
+        cardTheme: "blue"
+      };
+
+      // Pre-carrega imagens locais para o Canvas PNG 9:16 (mesma origem, zero erro CORS)
+      const imgLogoWhite = new Image();
+      imgLogoWhite.src = "./logo-jamildo-branca.png";
+      const imgJamildoDeclara = new Image();
+      imgJamildoDeclara.src = "./jamildo-declara.jpg";
+      const imgLogoJ = new Image();
+      imgLogoJ.src = "./logo-j.png";
+
+      function getRitmoCurto() {
+        if (state.frequencia === "Todo dia") return "Bate ponto todo dia";
+        if (state.frequencia === "Algumas vezes por semana") return "Fiel toda semana";
+        if (state.frequencia === "Quando rola alguma bomba") return "Chega quando o bicho pega";
+        if (state.frequencia === "Primeira vez por aqui") return "Chegou agora e já curtiu";
+        return "Ligado em Pernambuco";
+      }
+
+      function getFormatoCurto() {
+        if (!state.formatos.length) return "Bastidores + Dados de PE";
+        const f = state.formatos[0];
+        if (f.includes("Mapas")) return "Mapas e dados interativos";
+        if (f.includes("PodJá")) return "PodJá (entrevistas)";
+        if (f.includes("Cortes")) return "Cortes curtos (Reels/Shorts)";
+        if (f.includes("Giro")) return "Giro Jamildo (resumão)";
+        if (f.includes("Serviço")) return "Serviço e bolso";
+        return "Bastidores da política";
+      }
+
+      function updateBingoUI() {
+        const count = state.readBingo.length;
+        const badge = document.getElementById("bingo-counter");
+        if (badge) badge.textContent = count + " / 5";
+        const b1 = document.getElementById("bingo-art-1");
+        if (b1) {
+          const hit1 = state.readBingo.includes(1);
+          b1.classList.toggle("checked", hit1);
+          b1.textContent = hit1 ? "✓ Li essa" : "Li essa";
+        }
+        renderCardPreview();
+      }
+
+      function toggleBingo(artId) {
+        const idx = state.readBingo.indexOf(artId);
+        if (idx >= 0) state.readBingo.splice(idx, 1);
+        else state.readBingo.push(artId);
+        updateBingoUI();
+      }
+
+      document.getElementById("bingo-art-1").addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleBingo(1);
+      });
+
+      const frame = document.getElementById("wrapped-frame");
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const progressWrap = document.getElementById("progress-bars");
+      const viewport = document.getElementById("slides-viewport");
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const btnAuto = document.getElementById("btn-auto");
+      const counterEl = document.getElementById("slide-counter");
+
+      let currentIdx = 0;
+      let autoTimer = null;
+      let autoOn = false;
+
+      // Barrinhas de progresso (8 slides)
+      slides.forEach((_, idx) => {
+        const track = document.createElement("div");
+        track.className = "p-track";
+        track.setAttribute("role", "tab");
+        track.setAttribute("aria-label", "Ir para slide " + (idx + 1));
+        track.innerHTML = '<div class="p-fill"></div>';
+        track.addEventListener("click", () => goTo(idx));
+        progressWrap.appendChild(track);
+      });
+
+      // Render listas iniciais de Materias (#2-#5) e YouTube (#1-#5)
+      function renderArticlesList() {
+        const artList = document.getElementById("top-articles-list");
+        artList.innerHTML = "";
+        const likesServico = state.formatos.some((f) => f.includes("Serviço")) || state.desejoTags.includes("economia");
+        const likesPolitica = state.formatos.some((f) => f.includes("Bastidores")) || state.desejoTags.includes("bastidores");
+
+        const spotTag = document.getElementById("s5-spot-tag");
+        spotTag.textContent = likesServico ? "#1 MAIS LIDA · SEU FORMATO FAVORITO" : "#1 MAIS LIDA · ECONOMIA";
+
+        TOP_ARTICLES_REST.forEach((item) => {
+          const isMatch = (item.cat === "servico" && likesServico) || (item.cat === "politica" && likesPolitica);
+          const isChecked = state.readBingo.includes(item.rank);
+          const a = document.createElement("a");
+          a.className = "media-card" + (isMatch ? " is-match" : "");
+          a.href = item.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.innerHTML =
+            '<div class="media-thumb-wrap">' +
+              '<img src="' + item.img + '" alt="" loading="lazy" />' +
+              '<span class="thumb-num-badge">' + item.rank + "</span>" +
+            "</div>" +
+            '<div class="rank-body">' +
+              '<div class="rank-title">' + item.title + "</div>" +
+              '<div class="rank-meta"><span>' + item.meta + "</span>" + (isMatch ? '<span class="match-tag">SEU FORMATO FAVORITO</span>' : "") + "</div>" +
+            "</div>" +
+            '<button type="button" class="bingo-btn' + (isChecked ? " checked" : "") + '" data-art-id="' + item.rank + '">' + (isChecked ? "✓ Li essa" : "Li essa") + "</button>";
+          const bBtn = a.querySelector(".bingo-btn");
+          bBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleBingo(item.rank);
+            const nowChecked = state.readBingo.includes(item.rank);
+            bBtn.classList.toggle("checked", nowChecked);
+            bBtn.textContent = nowChecked ? "✓ Li essa" : "Li essa";
+          });
+          artList.appendChild(a);
+        });
+        updateBingoUI();
+      }
+
+      function renderYouTubeList() {
+        const ytList = document.getElementById("top-youtube-list");
+        ytList.innerHTML = "";
+        const likesPodja = state.formatos.some((f) => f.includes("PodJá"));
+        const likesShorts = state.formatos.some((f) => f.includes("Cortes"));
+
+        TOP_YOUTUBE.forEach((item, idx) => {
+          const isMatch = (item.kind === "podja" && likesPodja) || (item.kind === "short" && likesShorts);
+          const a = document.createElement("a");
+          a.className = "media-card" + (idx === 0 ? " is-first" : "") + (isMatch && idx > 0 ? " is-match" : "");
+          a.href = item.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.innerHTML =
+            '<div class="media-thumb-wrap">' +
+              '<img src="https://i.ytimg.com/vi/' + item.id + '/hqdefault.jpg" alt="" loading="lazy" />' +
+              '<span class="thumb-num-badge">' + (idx + 1) + "</span>" +
+              '<span class="play-chip">▶</span>' +
+            "</div>" +
+            '<div class="rank-body">' +
+              '<div class="rank-title">' + item.title + "</div>" +
+              '<div class="rank-meta"><span>' + item.meta + "</span>" + (isMatch ? '<span class="match-tag">SEU FORMATO FAVORITO</span>' : "") + "</div>" +
+            "</div>";
+          ytList.appendChild(a);
+        });
+      }
+
+      function computeArchetype() {
+        const f = state.formatos.join(" ").toLowerCase();
+        if (f.includes("mapas")) return ARCHETYPES.dados;
+        if (f.includes("podjá")) return ARCHETYPES.podja;
+        if (f.includes("serviço")) return ARCHETYPES.bolso;
+        if (f.includes("giro") || f.includes("cortes")) return ARCHETYPES.resumo;
+        return ARCHETYPES.bastidor;
+      }
+
+      function renderCardPreview() {
+        const preview = document.getElementById("share-card-preview");
+        if (!preview) return;
+        preview.setAttribute("data-card-theme", state.cardTheme);
+        document.getElementById("scp-fidelidade").textContent = state.seloFidelidade;
+
+        const cleanName = (state.cardName || "").trim();
+        document.getElementById("scp-declara").textContent = cleanName
+          ? "Jamildo Melo declara " + cleanName + " no Recap 2026:"
+          : "Jamildo Melo me declara no Recap 2026:";
+        document.getElementById("scp-role").textContent = "\u201C" + state.archetype.role + "\u201D";
+
+        const proofsEl = document.getElementById("scp-proofs");
+        const chips = [
+          "Ritmo: " + getRitmoCurto(),
+          "Formato: " + getFormatoCurto()
+        ];
+        if (state.readBingo.length > 0) {
+          chips.push("Viveu " + state.readBingo.length + " de 5 assuntos do ano");
+        }
+        proofsEl.innerHTML = chips.map((c) => '<span class="scp-proof-chip">' + c + "</span>").join("");
+
+        const pedidoTxt = state.desejo_2027.length ? state.desejo_2027[0] : "Mais jornalismo direto sobre Pernambuco";
+        document.getElementById("scp-wish").textContent = "Pedido para 2027: " + pedidoTxt;
+      }
+
+      function renderSmartCommunityLinks() {
+        const container = document.getElementById("comm-links");
+        const ctaText = document.getElementById("comm-personal-cta");
+        if (!container || !ctaText) return;
+
+        const channels = [
+          {
+            key: "WhatsApp",
+            label: "Entrar no Canal do WhatsApp",
+            url: "https://whatsapp.com/channel/0029VayT8guId7nVwVcKUW2A",
+            followed: state.como_chega.some((c) => c.includes("WhatsApp") || c.includes("Lista")),
+            usedDaily: state.redes_que_usa.includes("WhatsApp"),
+            pitch: "Você já vive no WhatsApp, mas ainda não acompanha os alertas no nosso Canal. Bora entrar com 1 clique?",
+            icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.3L3 20.5l1.8-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg>'
+          },
+          {
+            key: "YouTube",
+            label: "Inscrever-se no YouTube",
+            url: "https://www.youtube.com/@jamildomelooficial",
+            followed: state.formatos.some((f) => f.includes("PodJá")),
+            usedDaily: state.redes_que_usa.includes("YouTube"),
+            pitch: "Você já passa o dia no YouTube, mas ainda não acompanha o PodJá e o Giro por lá. Quer resolver em 1 clique?",
+            icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15 12 10 15" fill="currentColor" stroke="none"/></svg>'
+          },
+          {
+            key: "Instagram",
+            label: "Seguir no Instagram",
+            url: "https://www.instagram.com/jamildomelo/",
+            followed: state.como_chega.some((c) => c.includes("Instagram")),
+            usedDaily: state.redes_que_usa.includes("Instagram"),
+            pitch: "Você já usa Instagram todo dia, mas ainda não acompanha os Stories de bastidor do jamildo.com por lá!",
+            icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
+          },
+          {
+            key: "TikTok",
+            label: "Seguir no TikTok",
+            url: "https://www.tiktok.com/@jamildomelo",
+            followed: state.formatos.some((f) => f.includes("Cortes")),
+            usedDaily: state.redes_que_usa.includes("TikTok"),
+            pitch: "Você já usa TikTok no dia a dia! Nossos cortes diretos sobre Pernambuco cresceram +23,3% por lá:",
+            icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>'
+          }
+        ];
+
+        // Procura uma rede que o leitor usa no dia a dia, mas ainda nao segue o Jamildo por la
+        const missing = channels.find((ch) => ch.usedDaily && !ch.followed);
+        let ordered = channels.slice(0, 3);
+        if (missing) {
+          ordered = [missing, ...channels.filter((c) => c.key !== missing.key)].slice(0, 3);
+          ctaText.textContent = missing.pitch;
+        } else if (state.completed && state.redes_que_usa.length) {
+          ctaText.textContent = "Fã completo do portal! Salve os canais oficiais para não perder nada em 2027:";
+        } else {
+          ctaText.textContent = "Quer fazer parte dessa comunidade e não perder os bastidores de 2027? Escolha por onde acompanhar:";
+        }
+
+        container.innerHTML = ordered
+          .map((ch, idx) => {
+            const isPrimary = idx === 0;
+            const badge = missing && idx === 0 ? '<span class="missing-net-tag">FALTA SÓ ESSE</span>' : "";
+            return (
+              '<a class="social-cta' + (isPrimary ? " primary" : "") + '" href="' + ch.url + '" target="_blank" rel="noopener noreferrer">' +
+                '<span class="social-cta-left">' + ch.icon + "<span>" + ch.label + "</span>" + badge + "</span>" +
+                "<span>↗</span>" +
+              "</a>"
+            );
+          })
+          .join("");
+      }
+
+      // Aplica personalizacao real em TODOS os slides com base no que a pessoa marcou!
+      function applyPersonalization() {
+        state.archetype = computeArchetype();
+
+        // Slide 3 (Numeros)
+        const s3Personal = document.getElementById("s3-personal");
+        const s3Sticker = document.getElementById("s3-sticker");
+        if (state.completed) {
+          s3Sticker.textContent = state.seloFidelidade;
+          let msg = "<strong>" + state.seloFidelidade + ":</strong> ";
+          if (state.como_chega.some((c) => c.startsWith("IA"))) {
+            msg += "você já faz parte da nova onda que encontra o jamildo.com até nas buscas por IA!";
+          } else if (state.frequencia === "Todo dia") {
+            msg += "no seu ritmo diário, você cruzou centenas das 4.179 matérias sobre Pernambuco no ano.";
+          } else if (state.frequencia === "Quando rola alguma bomba") {
+            msg += "você foi direto no olho do furacão nos momentos mais quentes de 2026!";
+          } else if (state.como_chega.some((c) => c.includes("WhatsApp") || c.includes("Lista"))) {
+            msg += "você acompanha os bastidores direto no WhatsApp sem perder tempo.";
+          } else if (state.frequencia === "Primeira vez por aqui") {
+            msg += "bem-vindo(a)! Olha o tamanho do ano que acabou de passar pelo portal.";
+          } else {
+            msg += "você não perdeu uma virada importante da semana em Pernambuco.";
+          }
+          s3Personal.innerHTML = msg;
+          s3Personal.classList.add("show");
+        } else {
+          s3Personal.classList.remove("show");
+          s3Sticker.textContent = "RECORDE DO ANO";
+        }
+
+        // Slide 4 (Outubro)
+        const tileIg = document.getElementById("oct-tile-ig");
+        const tileYt = document.getElementById("oct-tile-yt");
+        const s4Sub = document.getElementById("s4-sub");
+        tileIg.classList.toggle("is-match", state.redes_que_usa.includes("Instagram"));
+        tileYt.classList.toggle("is-match", state.redes_que_usa.includes("YouTube") || state.formatos.some((x) => x.includes("PodJá")));
+        if (state.redes_que_usa.includes("YouTube")) {
+          s4Sub.innerHTML = "Como você acompanha no <strong>YouTube</strong>, olha o tamanho da explosão de outubro nas lives e entrevistas do PodJá:";
+        } else if (state.redes_que_usa.includes("Instagram")) {
+          s4Sub.innerHTML = "Você que acompanha no <strong>Instagram</strong> fez parte dos <strong>2,22 milhões</strong> de visualizações só no mês da eleição:";
+        }
+
+        // Slide 5 (Top 5 Materias)
+        renderArticlesList();
+        if (state.formatos.some((x) => x.includes("Serviço"))) {
+          document.getElementById("s5-sub").textContent = "Você marcou serviço como favorito, e ele liderou o topo das mais lidas de 2026:";
+        } else if (state.formatos.some((x) => x.includes("Bastidores"))) {
+          document.getElementById("s5-sub").textContent = "Destacamos seu formato favorito nas matérias políticas e das urnas:";
+        }
+
+        // Slide 6 (Top 5 YouTube)
+        renderYouTubeList();
+        if (state.formatos.some((x) => x.includes("PodJá"))) {
+          document.getElementById("s6-sub").innerHTML = "Destacamos <strong>seu formato favorito (PodJá)</strong> entre os vídeos que puxaram as <strong>741,8 mil views</strong>:";
+        } else if (state.formatos.some((x) => x.includes("Cortes"))) {
+          document.getElementById("s6-sub").innerHTML = "Destacamos <strong>seu formato favorito (cortes curtos)</strong>: os Shorts bateram quase meio milhão de views:";
+        }
+
+        // Slide 7 (46 Interativos)
+        document.querySelectorAll(".special-shot-card").forEach((card) => {
+          const tags = (card.dataset.tags || "").split(",");
+          const hit = state.desejoTags.some((t) => tags.includes(t)) || (state.formatos.some((f) => f.includes("Mapas")) && tags.includes("mapas"));
+          card.classList.toggle("is-rec", hit);
+        });
+        if (state.desejo_2027.length || state.formatos.some((f) => f.includes("Mapas"))) {
+          document.getElementById("s7-sub").textContent = "Destacamos os especiais ligados ao seu formato favorito e ao seu pedido para 2027:";
+        }
+
+        // Slide 8 (Card + Recadinho + Comunidade)
+        document.getElementById("unlocked-reward").style.display = state.completed ? "flex" : "none";
+        document.getElementById("locked-teaser").style.display = state.completed ? "none" : "flex";
+        document.getElementById("s8-eyebrow").textContent = state.completed ? "Seu Recap 2026 pronto!" : "Seu encerramento 2026";
+
+        renderCardPreview();
+        renderSmartCommunityLinks();
+      }
+
+      // Envio anonimo para o Google Sheets via Apps Script (sem travar UX)
+      function submitSurveySilently() {
+        if (!SURVEY_ENDPOINT_URL) return;
+        const payload = {
+          frequencia: state.frequencia,
+          como_chega: state.como_chega,
+          redes_que_usa: state.redes_que_usa,
+          formatos: state.formatos,
+          desejo_2027: state.desejo_2027,
+          nota: state.nota,
+          sugestao: state.sugestao,
+          perfil: state.archetype.role,
+          selo_fidelidade: state.seloFidelidade
+        };
+        try {
+          fetch(SURVEY_ENDPOINT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+        } catch (_) {}
+      }
+
+      // Renderizador do Slide 2 (5 toques rapidos)
+      function renderSurveyStep() {
+        const box = document.getElementById("survey-box");
+        const step = SURVEY_STEPS[state.surveyStep];
+        const dots = SURVEY_STEPS.map((_, i) => '<span class="s-dot' + (i <= state.surveyStep ? " done" : "") + '"></span>').join("");
+
+        let bodyHtml = "";
+
+        if (step.type === "single") {
+          bodyHtml =
+            '<div class="s-single-list">' +
+            step.options
+              .map(
+                (opt) =>
+                  '<button type="button" class="s-single-btn' +
+                  (state.frequencia === opt.label ? " selected" : "") +
+                  '" data-val="' +
+                  opt.label +
+                  '" data-badge="' +
+                  opt.badge +
+                  '"><span>' +
+                  opt.label +
+                  "</span><span>→</span></button>"
+              )
+              .join("") +
+            "</div>";
+        } else if (step.type === "multi") {
+          const selectedArr = state[step.key] || [];
+          bodyHtml =
+            '<div class="s-chips-wrap">' +
+            step.options
+              .map(
+                (opt) =>
+                  '<button type="button" class="s-chip' +
+                  (selectedArr.includes(opt) ? " selected" : "") +
+                  '" data-val="' +
+                  opt +
+                  '">' +
+                  opt +
+                  "</button>"
+              )
+              .join("") +
+            "</div>" +
+            '<div class="s-footer-btns">' +
+              '<button type="button" class="s-back-btn" id="s-btn-back">← Voltar</button>' +
+              '<button type="button" class="s-next-btn" id="s-btn-next">Continuar →</button>' +
+            "</div>";
+        } else {
+          bodyHtml =
+            '<div class="s-chips-wrap">' +
+            step.desejos
+              .map(
+                (d) =>
+                  '<button type="button" class="s-chip' +
+                  (state.desejo_2027.includes(d.label) ? " selected" : "") +
+                  '" data-val="' +
+                  d.label +
+                  '" data-tag="' +
+                  d.tag +
+                  '">' +
+                  d.label +
+                  "</button>"
+              )
+              .join("") +
+            "</div>" +
+            '<div style="font-size:11px;font-weight:700;color:#bae6fd;margin-top:2px;">Sua nota para o jamildo.com em 2026 (1 a 5):</div>' +
+            '<div class="rating-row">' +
+            [1, 2, 3, 4, 5]
+              .map(
+                (n) =>
+                  '<button type="button" class="rate-btn' +
+                  (state.nota === n ? " selected" : "") +
+                  '" data-rate="' +
+                  n +
+                  '">' +
+                  n +
+                  "</button>"
+              )
+              .join("") +
+            "</div>" +
+            '<input type="text" class="s-text-input" id="s-sugestao" maxlength="200" placeholder="Sugestão rápida para 2027 (opcional)" value="' +
+            (state.sugestao || "").replace(/"/g, "&quot;") +
+            '" />' +
+            '<div class="s-footer-btns">' +
+              '<button type="button" class="s-back-btn" id="s-btn-back">← Voltar</button>' +
+              '<button type="button" class="s-next-btn finish-btn" id="s-btn-finish">Ver meu Wrapped →</button>' +
+            "</div>";
+        }
+
+        box.innerHTML =
+          '<div class="s-step-head"><span>PASSO ' +
+          (state.surveyStep + 1) +
+          " DE " +
+          SURVEY_STEPS.length +
+          '</span><div class="s-dots">' +
+          dots +
+          "</div></div>" +
+          '<div class="s-question">' +
+          step.q +
+          "</div>" +
+          '<div class="s-helper">' +
+          step.helper +
+          "</div>" +
+          bodyHtml;
+
+        if (step.type === "single") {
+          box.querySelectorAll(".s-single-btn").forEach((b) => {
+            b.addEventListener("click", () => {
+              state.frequencia = b.dataset.val;
+              state.seloFidelidade = b.dataset.badge;
+              state.surveyStep = 1;
+              renderSurveyStep();
+            });
+          });
+        } else if (step.type === "multi") {
+          box.querySelectorAll(".s-chip").forEach((ch) => {
+            ch.addEventListener("click", () => {
+              const val = ch.dataset.val;
+              const arr = state[step.key];
+              const idx = arr.indexOf(val);
+              if (idx >= 0) arr.splice(idx, 1);
+              else arr.push(val);
+              ch.classList.toggle("selected");
+            });
+          });
+          document.getElementById("s-btn-back").addEventListener("click", () => {
+            state.surveyStep = Math.max(0, state.surveyStep - 1);
+            renderSurveyStep();
+          });
+          document.getElementById("s-btn-next").addEventListener("click", () => {
+            state.surveyStep += 1;
+            renderSurveyStep();
+          });
+        } else {
+          box.querySelectorAll(".s-chip").forEach((ch) => {
+            ch.addEventListener("click", () => {
+              const val = ch.dataset.val;
+              const tag = ch.dataset.tag;
+              const idx = state.desejo_2027.indexOf(val);
+              if (idx >= 0) {
+                state.desejo_2027.splice(idx, 1);
+                const ti = state.desejoTags.indexOf(tag);
+                if (ti >= 0) state.desejoTags.splice(ti, 1);
+              } else {
+                state.desejo_2027.push(val);
+                if (tag) state.desejoTags.push(tag);
+              }
+              ch.classList.toggle("selected");
+            });
+          });
+          box.querySelectorAll(".rate-btn").forEach((rb) => {
+            rb.addEventListener("click", () => {
+              state.nota = Number(rb.dataset.rate);
+              box.querySelectorAll(".rate-btn").forEach((x) => x.classList.toggle("selected", x === rb));
+            });
+          });
+          const sugEl = document.getElementById("s-sugestao");
+          sugEl.addEventListener("input", () => {
+            state.sugestao = sugEl.value.trim();
+          });
+          document.getElementById("s-btn-back").addEventListener("click", () => {
+            state.surveyStep -= 1;
+            renderSurveyStep();
+          });
+          document.getElementById("s-btn-finish").addEventListener("click", () => {
+            state.completed = true;
+            applyPersonalization();
+            submitSurveySilently();
+            goTo(2);
+          });
+        }
+      }
+
+      // ==================== PLAYER DE AUDIO SURPRESA DE JAMILDO ====================
+      const waveBarsEl = document.getElementById("wave-bars");
+      const WAVE_HEIGHTS = [32, 58, 82, 46, 95, 70, 42, 88, 62, 100, 74, 48, 86, 60, 92, 52, 76, 40, 68, 84, 50, 38];
+      WAVE_HEIGHTS.forEach((h) => {
+        const b = document.createElement("span");
+        b.className = "w-bar";
+        b.style.height = h + "%";
+        waveBarsEl.appendChild(b);
+      });
+
+      const audioEl = document.getElementById("jamildo-audio");
+      const audioCard = document.getElementById("audio-card");
+      const btnPlayAudio = document.getElementById("btn-audio-play");
+      const audioTimeEl = document.getElementById("audio-time");
+      const btnSpeed = document.getElementById("btn-audio-speed");
+      const demoNote = document.getElementById("audio-demo-note");
+
+      let speedMode = 1;
+      let demoPlaying = false;
+      let demoTimer = null;
+      let demoSec = 0;
+
+      function fmtSec(s) {
+        const sec = Math.max(0, Math.floor(s || 0));
+        const m = Math.floor(sec / 60);
+        const r = sec % 60;
+        return m + ":" + (r < 10 ? "0" : "") + r;
+      }
+
+      function updateWaveProgress(ratio) {
+        const bars = waveBarsEl.querySelectorAll(".w-bar");
+        const cutoff = Math.round(ratio * bars.length);
+        bars.forEach((b, i) => b.classList.toggle("played", i < cutoff));
+      }
+
+      function stopDemoAudio() {
+        demoPlaying = false;
+        if (demoTimer) clearInterval(demoTimer);
+        audioCard.classList.remove("playing");
+        btnPlayAudio.textContent = "▶";
+      }
+
+      btnPlayAudio.addEventListener("click", () => {
+        // Se o audio real recado-jamildo.mp3 estiver carregado, toca de verdade
+        if (audioEl.readyState >= 1 && !audioEl.error && audioEl.duration > 0) {
+          demoNote.classList.remove("show");
+          if (audioEl.paused) {
+            audioEl.play().catch(() => {});
+          } else {
+            audioEl.pause();
+          }
+          return;
+        }
+        // Modo previa visual enquanto o MP3 ainda nao foi gravado
+        demoNote.classList.add("show");
+        if (demoPlaying) {
+          stopDemoAudio();
+          return;
+        }
+        demoPlaying = true;
+        audioCard.classList.add("playing");
+        btnPlayAudio.textContent = "⏸";
+        document.getElementById("audio-transcript").classList.add("open");
+        document.getElementById("btn-transcript").textContent = "Ocultar legenda";
+        demoTimer = setInterval(() => {
+          demoSec += 0.5 * speedMode;
+          if (demoSec >= 22) {
+            demoSec = 0;
+            updateWaveProgress(0);
+            audioTimeEl.textContent = "0:00 / 0:22";
+            stopDemoAudio();
+            return;
+          }
+          updateWaveProgress(demoSec / 22);
+          audioTimeEl.textContent = fmtSec(demoSec) + " / 0:22";
+        }, 500);
+      });
+
+      audioEl.addEventListener("play", () => {
+        audioCard.classList.add("playing");
+        btnPlayAudio.textContent = "⏸";
+      });
+      audioEl.addEventListener("pause", () => {
+        audioCard.classList.remove("playing");
+        btnPlayAudio.textContent = "▶";
+      });
+      audioEl.addEventListener("ended", () => {
+        audioCard.classList.remove("playing");
+        btnPlayAudio.textContent = "▶";
+        updateWaveProgress(0);
+      });
+      audioEl.addEventListener("timeupdate", () => {
+        if (!audioEl.duration) return;
+        updateWaveProgress(audioEl.currentTime / audioEl.duration);
+        audioTimeEl.textContent = fmtSec(audioEl.currentTime) + " / " + fmtSec(audioEl.duration);
+      });
+      audioEl.addEventListener("loadedmetadata", () => {
+        audioTimeEl.textContent = "0:00 / " + fmtSec(audioEl.duration);
+      });
+
+      // Permite clicar na barra de ondas para avancar/voltar no audio
+      waveBarsEl.addEventListener("click", (e) => {
+        if (!audioEl.duration) return;
+        const rect = waveBarsEl.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        audioEl.currentTime = ratio * audioEl.duration;
+        updateWaveProgress(ratio);
+      });
+
+      btnSpeed.addEventListener("click", () => {
+        speedMode = speedMode === 1 ? 1.5 : 1;
+        audioEl.playbackRate = speedMode;
+        btnSpeed.textContent = speedMode + "x";
+      });
+
+      document.getElementById("btn-transcript").addEventListener("click", () => {
+        const box = document.getElementById("audio-transcript");
+        const isOpen = box.classList.toggle("open");
+        document.getElementById("btn-transcript").textContent = isOpen ? "Ocultar legenda" : "Ler legenda";
+      });
+
+      // ==================== CONTROLES DO CARD (NOME LOCAL + CORES + PNG 1080x1920 + WHATSAPP) ====================
+      const cardNameInput = document.getElementById("card-name-input");
+      cardNameInput.addEventListener("input", () => {
+        state.cardName = cardNameInput.value;
+        renderCardPreview();
+      });
+
+      document.querySelectorAll(".theme-dot").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          state.cardTheme = dot.dataset.ct || "blue";
+          document.querySelectorAll(".theme-dot").forEach((d) => d.classList.toggle("active", d === dot));
+          renderCardPreview();
+        });
+      });
+
+      function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+        const words = text.split(" ");
+        let line = "";
+        let currY = y;
+        for (let i = 0; i < words.length; i++) {
+          const testLine = line ? line + " " + words[i] : words[i];
+          if (ctx.measureText(testLine).width > maxWidth && line) {
+            ctx.fillText(line, x, currY);
+            line = words[i];
+            currY += lineHeight;
+          } else {
+            line = testLine;
+          }
+        }
+        if (line) ctx.fillText(line, x, currY);
+        return currY + lineHeight;
+      }
+
+      document.getElementById("btn-download-png").addEventListener("click", () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 1080;
+        canvas.height = 1920;
+        const ctx = canvas.getContext("2d");
+
+        const isLight = state.cardTheme === "light";
+        const isOrange = state.cardTheme === "orange";
+
+        // 1. Fundo conforme tema escolhido
+        const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
+        if (isLight) {
+          grad.addColorStop(0, "#f8fafc");
+          grad.addColorStop(0.6, "#eef4fc");
+          grad.addColorStop(1, "#dbeafe");
+        } else if (isOrange) {
+          grad.addColorStop(0, "#f83d03");
+          grad.addColorStop(0.55, "#b82600");
+          grad.addColorStop(1, "#041d42");
+        } else {
+          grad.addColorStop(0, "#02122b");
+          grad.addColorStop(0.55, "#024796");
+          grad.addColorStop(1, "#f83d03");
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        // Estampa de pontinhos
+        ctx.fillStyle = isLight ? "rgba(2, 71, 150, 0.08)" : "rgba(255, 255, 255, 0.09)";
+        for (let gx = 20; gx < 1080; gx += 34) {
+          for (let gy = 20; gy < 1920; gy += 34) {
+            ctx.beginPath();
+            ctx.arc(gx, gy, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Tipografia vazada "2026" no fundo
+        ctx.save();
+        ctx.translate(650, 310);
+        ctx.rotate(-0.14);
+        ctx.strokeStyle = isLight ? "rgba(2, 71, 150, 0.12)" : "rgba(255, 255, 255, 0.16)";
+        ctx.lineWidth = 5;
+        ctx.font = "700 310px 'Space Grotesk', sans-serif";
+        ctx.strokeText("2026", -260, 0);
+        ctx.restore();
+
+        // 2. LOGO OFICIAL DO JAMILDO.COM (imagem real, nao texto!)
+        if (imgLogoWhite.complete && imgLogoWhite.naturalWidth > 0) {
+          const logoH = 56;
+          const logoW = Math.round((imgLogoWhite.naturalWidth / imgLogoWhite.naturalHeight) * logoH);
+          if (isLight) {
+            ctx.fillStyle = "#024796";
+            ctx.beginPath();
+            ctx.roundRect(84, 118, logoW + 44, logoH + 34, 18);
+            ctx.fill();
+            ctx.drawImage(imgLogoWhite, 106, 135, logoW, logoH);
+          } else {
+            ctx.drawImage(imgLogoWhite, 92, 132, logoW, logoH);
+          }
+        }
+
+        // Subtitulo de selo no topo
+        ctx.fillStyle = isLight ? "#f83d03" : (isOrange ? "#ffe4d6" : "#ffb199");
+        ctx.font = "700 30px 'Space Grotesk', sans-serif";
+        ctx.fillText("RECAP 2026 · " + state.seloFidelidade, 92, 252);
+
+        // 3. CARTAO PRINCIPAL DE DECLARACAO OFICIAL
+        ctx.fillStyle = isLight ? "rgba(2, 71, 150, 0.14)" : "rgba(2, 12, 28, 0.55)";
+        ctx.beginPath();
+        ctx.roundRect(102, 308, 896, 1110, 44);
+        ctx.fill();
+
+        ctx.fillStyle = isLight ? "#ffffff" : "rgba(4, 29, 66, 0.94)";
+        ctx.strokeStyle = isLight ? "#024796" : "#ffffff";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(84, 290, 896, 1110, 44);
+        ctx.fill();
+        ctx.stroke();
+
+        // 4. FOTO REAL DE JAMILDO MELO (Studio Tempus sorrindo com dedo levantado!)
+        const cx = 258;
+        const cy = 456;
+        const r = 108;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r + 9, 0, Math.PI * 2);
+        ctx.fillStyle = "#f83d03";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.clip();
+        if (imgJamildoDeclara.complete && imgJamildoDeclara.naturalWidth > 0) {
+          ctx.drawImage(imgJamildoDeclara, cx - r, cy - r, r * 2, r * 2);
+        }
+        ctx.restore();
+
+        // Tag + Declaracao ao lado da foto de Jamildo
+        ctx.fillStyle = "#f83d03";
+        ctx.beginPath();
+        ctx.roundRect(404, 362, 360, 54, 27);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 24px 'Space Grotesk', sans-serif";
+        ctx.fillText("DECLARAÇÃO OFICIAL", 438, 397);
+
+        const cleanName = (state.cardName || "").trim();
+        const declaraLine = cleanName
+          ? "Jamildo Melo declara " + cleanName + " no Recap 2026:"
+          : "Jamildo Melo me declara no Recap 2026:";
+        ctx.fillStyle = isLight ? "#024796" : "#7dd3fc";
+        ctx.font = "700 35px 'Space Grotesk', sans-serif";
+        wrapCanvasText(ctx, declaraLine, 404, 468, 520, 44);
+
+        // Titulo gigante do Perfil declarado
+        ctx.fillStyle = isLight ? "#041d42" : "#ffffff";
+        ctx.font = "700 78px 'Space Grotesk', sans-serif";
+        let nextY = wrapCanvasText(ctx, "\u201C" + state.archetype.role + "\u201D", 142, 662, 780, 86);
+
+        // Descricao do perfil
+        ctx.fillStyle = isLight ? "#334155" : "rgba(255, 255, 255, 0.9)";
+        ctx.font = "500 33px 'Inter', sans-serif";
+        nextY = wrapCanvasText(ctx, state.archetype.desc, 142, nextY + 8, 780, 44);
+
+        // Divisoria
+        const divY = Math.max(nextY + 14, 920);
+        ctx.strokeStyle = isLight ? "rgba(2, 71, 150, 0.18)" : "rgba(255, 255, 255, 0.22)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(142, divY);
+        ctx.lineTo(920, divY);
+        ctx.stroke();
+
+        // 5. MINI FICHA PERSONALIZADA (Ritmo, Seu formato favorito, Pedido 2027, Bingo)
+        const fichaRows = [
+          { k: "RITMO EM 2026", v: getRitmoCurto() },
+          { k: "SEU FORMATO FAVORITO", v: getFormatoCurto() },
+          { k: "PEDIDO PARA 2027", v: state.desejo_2027.length ? state.desejo_2027[0] : "Mais bastidores de Pernambuco" }
+        ];
+        if (state.readBingo.length > 0) {
+          fichaRows.push({ k: "NO TOP 5 DO ANO", v: "Viveu " + state.readBingo.length + " de 5 assuntos mais quentes" });
+        }
+
+        let fy = divY + 48;
+        fichaRows.forEach((row) => {
+          ctx.fillStyle = "#f83d03";
+          ctx.font = "700 21px 'Space Grotesk', sans-serif";
+          ctx.fillText(row.k, 142, fy);
+          ctx.fillStyle = isLight ? "#041d42" : "#ffffff";
+          ctx.font = "700 30px 'Inter', sans-serif";
+          ctx.fillText(row.v, 142, fy + 36);
+          fy += 86;
+        });
+
+        // 6. CARIMBO EDITORIAL INCLINADO COM LOGO J (ZERO ESTRELAS!)
+        ctx.save();
+        ctx.translate(822, 1280);
+        ctx.rotate(-0.16);
+        ctx.strokeStyle = "#f83d03";
+        ctx.lineWidth = 5;
+        ctx.setLineDash([12, 8]);
+        ctx.beginPath();
+        ctx.arc(0, 0, 84, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        if (imgLogoJ.complete && imgLogoJ.naturalWidth > 0) {
+          ctx.beginPath();
+          ctx.arc(0, 0, 54, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.drawImage(imgLogoJ, -54, -54, 108, 108);
+        }
+        ctx.restore();
+
+        // 7. Faixa ticker inclinada + rodape convite
+        ctx.save();
+        ctx.translate(0, 1522);
+        ctx.rotate(-0.04);
+        ctx.fillStyle = "#041d42";
+        ctx.fillRect(-60, 0, 1240, 84);
+        ctx.fillStyle = "#ffb199";
+        ctx.font = "700 27px 'Space Grotesk', sans-serif";
+        ctx.fillText("• APROVADO PELA REDAÇÃO • RECIFE 2026 • +16,4 MILHÕES NAS REDES •", 44, 52);
+        ctx.restore();
+
+        ctx.fillStyle = isLight ? "#041d42" : "#ffffff";
+        ctx.font = "700 36px 'Space Grotesk', sans-serif";
+        ctx.fillText("Faça a sua retrospectiva em jamildo.com", 92, 1732);
+
+        const link = document.createElement("a");
+        link.download = "recap-jamildo-2026-" + state.archetype.id + ".png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      });
+
+      // Botao Copiar recado pronto para WhatsApp
+      document.getElementById("btn-copy-wa").addEventListener("click", () => {
+        const cleanName = (state.cardName || "").trim();
+        const who = cleanName ? "declarou " + cleanName + " como" : "me declarou";
+        const bingoTxt = state.readBingo.length ? " (e eu vivi " + state.readBingo.length + " de 5 assuntos mais quentes do ano!)" : "";
+        const shareMsg =
+          "Jamildo Melo " +
+          who +
+          " \u201C" +
+          state.archetype.role +
+          "\u201D na Retrospectiva 2026 do jamildo.com" +
+          bingoTxt +
+          " Faz a tua em 25 segundos e vê qual perfil sai: https://jamildo.com/";
+
+        const btn = document.getElementById("btn-copy-wa");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareMsg).catch(() => {});
+        }
+        btn.textContent = "Copiado! ✓";
+        setTimeout(() => {
+          btn.textContent = "Copiar p/ WhatsApp";
+        }, 2200);
+      });
+
+      // Abas do Slide 8
+      document.querySelectorAll(".end-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const target = tab.dataset.end;
+          document.querySelectorAll(".end-tab").forEach((t) => t.classList.toggle("active", t === tab));
+          document.getElementById("end-pane-recadinho").classList.toggle("active", target === "recadinho");
+          document.getElementById("end-pane-comunidade").classList.toggle("active", target === "comunidade");
+        });
+      });
+
+      document.getElementById("btn-back-to-survey").addEventListener("click", () => {
+        state.surveyStep = 0;
+        renderSurveyStep();
+        goTo(1);
+      });
+
+      // Animacoes ao trocar de slide
+      function triggerSlideAnimations(idx) {
+        if (idx === 2) {
+          const el = document.getElementById("count-total-views");
+          const start = performance.now();
+          function tick(now) {
+            const t = Math.min(1, (now - start) / 850);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = (16.4 * eased).toFixed(1).replace(".", ",") + "M+";
+            if (t < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+        if (idx === 3) {
+          const el = document.getElementById("count-oct-views");
+          const start = performance.now();
+          function tickOct(now) {
+            const t = Math.min(1, (now - start) / 800);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = (2.8 * eased).toFixed(1).replace(".", ",") + "M";
+            if (t < 1) requestAnimationFrame(tickOct);
+          }
+          requestAnimationFrame(tickOct);
+        }
+      }
+
+      function goTo(idx) {
+        if (idx < 0) idx = 0;
+        if (idx >= slides.length) idx = slides.length - 1;
+        if (currentIdx === 7 && idx !== 7) {
+          audioEl.pause();
+          stopDemoAudio();
+        }
+        currentIdx = idx;
+
+        slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+        frame.setAttribute("data-theme", slides[idx].dataset.theme || "default");
+        frame.setAttribute("data-pattern", slides[idx].dataset.pattern || "poster");
+
+        progressWrap.querySelectorAll(".p-track").forEach((tr, i) => {
+          tr.classList.toggle("done", i < idx);
+          tr.classList.toggle("active", i === idx);
+        });
+
+        counterEl.textContent = (idx + 1) + " / " + slides.length;
+        btnPrev.disabled = idx === 0;
+        btnNext.textContent = idx === slides.length - 1 ? "Rever ↺" : "Avançar →";
+        viewport.scrollTop = 0;
+
+        triggerSlideAnimations(idx);
+        restartAutoIfNeeded();
+      }
+
+      window.__goSlide = goTo;
+
+      function restartAutoIfNeeded() {
+        if (autoTimer) clearTimeout(autoTimer);
+        // Nao avanca automaticamente enquanto o leitor esta respondendo a pesquisa (slide 2)
+        if (autoOn && currentIdx !== 1 && currentIdx < slides.length - 1) {
+          autoTimer = setTimeout(() => goTo(currentIdx + 1), 5500);
+        } else if (autoOn && currentIdx === slides.length - 1) {
+          autoOn = false;
+          btnAuto.textContent = "Auto: Off";
+        }
+      }
+
+      btnPrev.addEventListener("click", () => goTo(currentIdx - 1));
+      btnNext.addEventListener("click", () => {
+        if (currentIdx === slides.length - 1) goTo(0);
+        else goTo(currentIdx + 1);
+      });
+      document.getElementById("btn-start").addEventListener("click", () => goTo(1));
+      document.getElementById("btn-skip-from-cover").addEventListener("click", () => goTo(2));
+      document.getElementById("btn-skip-survey").addEventListener("click", () => goTo(2));
+
+      btnAuto.addEventListener("click", () => {
+        autoOn = !autoOn;
+        btnAuto.textContent = autoOn ? "Auto: On" : "Auto: Off";
+        restartAutoIfNeeded();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+        if (e.key === "ArrowRight") goTo(currentIdx + 1);
+        if (e.key === "ArrowLeft") goTo(currentIdx - 1);
+      });
+
+      renderSurveyStep();
+      applyPersonalization();
+      goTo(0);
+    })();
+  </script>
+</body>
+</html>
